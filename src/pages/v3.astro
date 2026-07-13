@@ -1,0 +1,283 @@
+---
+/**
+ * v3.astro - Design variant V3, "Product-Grade".
+ * Standalone route. Composes all copy from src/content/ (read-only sources).
+ */
+import "../styles/v3.css";
+
+import Chip from "../components/v3/Chip.astro";
+
+import CodexSpendBody from "../content/CodexSpendBody.astro";
+import LeadPilotBody  from "../content/LeadPilotBody.astro";
+import VidWiseBody    from "../content/VidWiseBody.astro";
+import OmxBody        from "../content/OmxBody.astro";
+import HowIBuildBody  from "../content/HowIBuildBody.astro";
+import ExperienceBody from "../content/ExperienceBody.astro";
+import AboutBody      from "../content/AboutBody.astro";
+import ContactBody    from "../content/ContactBody.astro";
+import FooterBody     from "../content/FooterBody.astro";
+import Wins           from "../components/Wins.astro";
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>V3 draft</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/_astro/fraunces-latin-wght-normal.woff2" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/_astro/ibm-plex-sans-latin-wght-normal.woff2" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ── Sticky nav ─────────────────────────────────────────────── -->
+  <header class="nav">
+    <nav class="nav__inner" aria-label="Primary">
+      <a class="nav__name" href="#top">Rishet Mehra<span class="dot">.</span></a>
+      <div class="nav__links">
+        <span class="nav__anchors">
+          <a class="nav__link" href="#work">Work</a>
+          <a class="nav__link" href="#build">Build</a>
+          <a class="nav__link" href="#about">About</a>
+          <a class="nav__link" href="#contact">Contact</a>
+        </span>
+        <a class="nav__gh" href="https://github.com/rishet11" rel="noopener">GitHub ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <span id="top"></span>
+
+    <!-- ── HERO ─────────────────────────────────────────────────── -->
+    <section class="hero wrap" aria-labelledby="hero-h">
+      <p class="hero__wordmark">Rishet Mehra · Delhi, India</p>
+      <h1 id="hero-h">
+        I build developer tools people actually install. My npm CLI for tracking Codex
+        token spend has been downloaded
+        <a href="https://www.npmjs.com/package/codex-spend" rel="noopener">1,400+ times</a>,
+        mostly by strangers.
+      </h1>
+      <p class="hero__subline">
+        I write software with coding agents every day, and I direct them with audit gates
+        and a token budget, not vibes.
+      </p>
+      <p class="hero__filter">
+        Third-year, B.Tech Math and Computing, DTU. <em>Four things, not forty</em>: the
+        filtered version of my GitHub.
+      </p>
+
+      <div class="hero__links">
+        <Chip href="https://www.npmjs.com/package/codex-spend" label="codex-spend on npm" variant="primary" />
+        <Chip href="https://lead-pilot-ten.vercel.app" label="LeadPilot, live" />
+        <Chip href="https://github.com/rishet11" label="GitHub" variant="ghost" tick={false} />
+      </div>
+
+      <div class="hero__meta">
+        <span><b>As of</b> July 2026</span>
+        <span><b>Shipping</b> <a href="https://www.npmjs.com/package/codex-spend" rel="noopener">codex-spend v1.3.1 ↗</a></span>
+        <span><b>Based in</b> Delhi, India</span>
+      </div>
+    </section>
+
+    <!-- ── WORK ─────────────────────────────────────────────────── -->
+    <section id="work" class="wrap" aria-labelledby="work-h">
+      <div class="work__head">
+        <h2 id="work-h">Selected work</h2>
+        <span class="work__count">04 shipped</span>
+      </div>
+
+      <div class="work__list">
+
+        <!-- 1. codex-spend - statement composition -->
+        <article id="codex-spend" class="pcard pcard--statement reveal">
+          <div class="pcard__pad">
+            <p class="pcard__eyebrow"><span class="pcard__num">01</span> npm CLI · flagship</p>
+            <div class="pcard__grid">
+              <div>
+                <h3 class="pcard__title">codex-spend</h3>
+                <p class="pcard__stack">Node.js · TypeScript</p>
+                <div class="prose">
+                  <CodexSpendBody />
+                </div>
+              </div>
+              <div class="pcard__aside">
+                <Chip href="https://www.npmjs.com/package/codex-spend" label="1,400+ downloads" />
+                <Chip href="https://github.com/rishet11/codex-spend" label="source on GitHub" tick={false} variant="ghost" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. LeadPilot - image-forward, browser-chrome frame -->
+        <article id="leadpilot" class="pcard pcard--live reveal">
+          <div class="pcard__live-grid">
+            <div class="pcard__copy">
+              <p class="pcard__eyebrow"><span class="pcard__num">02</span> Live web app</p>
+              <h3 class="pcard__title">LeadPilot</h3>
+              <p class="pcard__stack">Next.js · Vercel</p>
+              <div class="prose">
+                <p>
+                  This one is live, so go press the button. It is a workspace for
+                  local-business data: you run a location query, it pulls records, you score
+                  and filter them against your own rules, and you export a clean set. Run the
+                  free preview on the landing page and you see the whole loop without signing in.
+                </p>
+                <p class="limitation">
+                  Honest about what it is: a working prototype I built and shipped, not a company
+                  and not a product with a support line. Some of the scoring rules are still
+                  hard-coded to the cases I was testing against rather than fully configurable in
+                  the UI.
+                </p>
+              </div>
+              <div class="hero__links" style="margin-top:1.5rem">
+                <Chip href="https://lead-pilot-ten.vercel.app" label="open the app" variant="primary" />
+                <Chip href="https://github.com/rishet11/LeadPilot" label="repo" tick={false} variant="ghost" />
+              </div>
+            </div>
+            <div class="pcard__shot">
+              <figure class="browser" style="margin:0">
+                <div class="browser__bar">
+                  <span class="browser__dots"><i></i><i></i><i></i></span>
+                  <span class="browser__url">lead-pilot-ten.vercel.app</span>
+                </div>
+                <img
+                  src="/proof/leadpilot.webp"
+                  alt="LeadPilot landing page: collect and structure local business data, with a free preview button."
+                  width="1000" height="667" loading="lazy" decoding="async" />
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. VidWise AI - deep editorial, two columns + honesty callout -->
+        <article id="vidwise" class="pcard pcard--deep reveal">
+          <div class="pcard__pad">
+            <p class="pcard__eyebrow"><span class="pcard__num">03</span> Eval-first RAG · deep read</p>
+            <h3 class="pcard__title">VidWise AI</h3>
+            <p class="pcard__stack">Python · Streamlit · FAISS · Gemini · Docker · pytest · CI</p>
+            <div class="pcard__deep">
+              <div class="prose pcard__prose">
+                <VidWiseBody />
+              </div>
+              <div class="deep-side">
+                <div class="callout">
+                  <span class="callout__label">The honest part</span>
+                  <p>
+                    The repo publishes no scores on purpose. A metric is a result only when it
+                    comes from a versioned run artifact and human labels; nothing else gets to
+                    call itself a number.
+                  </p>
+                </div>
+                <Chip href="https://github.com/rishet11/VidWise-AI/tree/main/benchmarks" label="eval harness" />
+                <Chip href="https://github.com/rishet11/VidWise-AI" label="repo" tick={false} variant="ghost" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. omx-cmd - compact strip -->
+        <article id="omx-cmd" class="pcard pcard--compact reveal">
+          <div class="pcard__pad">
+            <div class="pcard__compact-row">
+              <div>
+                <p class="pcard__eyebrow"><span class="pcard__num">04</span> Second shipped tool</p>
+                <h3 class="pcard__title">omx-cmd</h3>
+                <p class="pcard__stack">Node.js · optional MCP server</p>
+                <div class="prose">
+                  <OmxBody />
+                </div>
+              </div>
+              <div class="pcard__aside">
+                <Chip href="https://www.npmjs.com/package/omx-cmd" label="780+ downloads" />
+                <Chip href="https://github.com/Rishet11/OmniCommand" label="source" tick={false} variant="ghost" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── HOW I BUILD ──────────────────────────────────────────── -->
+    <section id="build" class="wrap band reveal" aria-labelledby="build-h">
+      <p class="eyebrow">How I build with AI</p>
+      <div class="band__head">
+        <h2 id="build-h">I direct coding agents. I don't babysit them.</h2>
+      </div>
+      <div class="band__body prose">
+        <HowIBuildBody />
+      </div>
+    </section>
+
+    <!-- ── EXPERIENCE ───────────────────────────────────────────── -->
+    <section id="experience" class="wrap band reveal" aria-labelledby="exp-h">
+      <p class="eyebrow">Experience</p>
+      <div class="band__head">
+        <h2 id="exp-h">Where I've shipped for other people</h2>
+      </div>
+      <div class="exp-wrap">
+        <div class="exp">
+          <ExperienceBody />
+        </div>
+      </div>
+    </section>
+
+    <!-- ── WINS (renders nothing while empty) ───────────────────── -->
+    <Wins />
+
+    <!-- ── ABOUT ────────────────────────────────────────────────── -->
+    <section id="about" class="wrap band reveal" aria-labelledby="about-h">
+      <p class="eyebrow">About</p>
+      <div class="about__grid">
+        <h2 id="about-h" class="band__head" style="font-size:clamp(1.7rem,2.8vw,2.2rem);font-weight:600;letter-spacing:-0.025em;margin:0;max-width:14ch">
+          The kind of work I'm looking for.
+        </h2>
+        <div class="band__body prose">
+          <AboutBody />
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CONTACT ──────────────────────────────────────────────── -->
+    <section id="contact" class="wrap reveal" aria-labelledby="contact-h">
+      <div class="contact__card">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-h">Let's talk.</h2>
+        <div class="prose">
+          <ContactBody />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <FooterBody />
+    </div>
+  </footer>
+
+  <script>
+    // One scroll-reveal, IntersectionObserver, reduced-motion respected.
+    const rm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const items = document.querySelectorAll(".reveal");
+    const noAnim = new URLSearchParams(location.search).has("noanim");
+    if (rm.matches || noAnim || !("IntersectionObserver" in window)) {
+      items.forEach((el) => el.classList.add("is-in"));
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          }
+        }
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+      items.forEach((el) => io.observe(el));
+    }
+  </script>
+</body>
+</html>

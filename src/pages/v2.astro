@@ -1,0 +1,85 @@
+---
+/**
+ * v2.astro - Design variant V2, "TERMINAL".
+ * Composes all copy from src/content/ (read-only single source). Terminal
+ * STYLING of real audited content; no fabricated output.
+ */
+import "../styles/v2.css";
+
+import HeroText from "../content/HeroText.astro";
+import { projects } from "../content/meta";
+import CodexSpendBody from "../content/CodexSpendBody.astro";
+import LeadPilotBody  from "../content/LeadPilotBody.astro";
+import VidWiseBody    from "../content/VidWiseBody.astro";
+import OmxBody        from "../content/OmxBody.astro";
+import HowIBuildBody  from "../content/HowIBuildBody.astro";
+import ExperienceBody from "../content/ExperienceBody.astro";
+import AboutBody      from "../content/AboutBody.astro";
+import ContactBody    from "../content/ContactBody.astro";
+import FooterBody     from "../content/FooterBody.astro";
+
+import Section     from "../components/v2/Section.astro";
+import ProjectCard from "../components/v2/ProjectCard.astro";
+import Wins        from "../components/Wins.astro";
+
+const [codexSpend, leadPilot, vidWise, omxCmd] = projects;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>V2 draft</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/_astro/fraunces-latin-wght-normal.woff2" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/_astro/ibm-plex-sans-latin-wght-normal.woff2" />
+</head>
+<body>
+  <a href="#main" class="skip-link">skip to content</a>
+
+  <div class="page">
+    <header class="hero" role="banner">
+      <HeroText />
+    </header>
+  </div>
+
+  <main id="main" class="page">
+    <!-- ── Work: the spine ─────────────────────────────────────────────── -->
+    <Section id="work" path="~/work" cmd="ls projects/" heading="Work" labelledby="work-heading">
+      <div class="projects">
+        <ProjectCard project={codexSpend}><CodexSpendBody /></ProjectCard>
+        <ProjectCard project={leadPilot}><LeadPilotBody /></ProjectCard>
+        <ProjectCard project={vidWise}><VidWiseBody /></ProjectCard>
+        <ProjectCard project={omxCmd}><OmxBody /></ProjectCard>
+      </div>
+    </Section>
+
+    <!-- ── How I build with AI ─────────────────────────────────────────── -->
+    <Section id="how" path="~/how" cmd="cat build-process.md" heading="How I build with AI" labelledby="how-heading">
+      <div class="prose"><HowIBuildBody /></div>
+    </Section>
+
+    <!-- ── Experience ──────────────────────────────────────────────────── -->
+    <Section id="experience" path="~/work" cmd="git log --oneline" heading="Experience" labelledby="experience-heading">
+      <ExperienceBody />
+    </Section>
+
+    <!-- ── Wins (renders nothing while empty) ──────────────────────────── -->
+    <Wins />
+
+    <!-- ── About ───────────────────────────────────────────────────────── -->
+    <Section id="about" path="~" cmd="whoami --long" heading="About" labelledby="about-heading">
+      <div class="prose"><AboutBody /></div>
+    </Section>
+
+    <!-- ── Contact ─────────────────────────────────────────────────────── -->
+    <Section id="contact" path="~" cmd="mail rishet" heading="Contact" labelledby="contact-heading">
+      <div class="prose"><ContactBody /></div>
+    </Section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <FooterBody />
+  </footer>
+</body>
+</html>

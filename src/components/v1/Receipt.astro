@@ -1,0 +1,28 @@
+---
+/**
+ * Receipt.astro - the signature element of Ink Ledger V1.
+ * Renders a proof link as a torn paper receipt: mono chrome, a ledger
+ * reference, the claim, and the destination. Every number links to its proof;
+ * the receipt makes that promise unmistakable and physical.
+ */
+interface Props {
+  ref: string;        // ledger reference, e.g. "NPM-01"
+  label: string;      // what this receipt certifies, e.g. "downloads, verified"
+  value: string;      // the headline value, e.g. "1,400+"
+  href: string;
+  cta: string;        // link text, e.g. "npmjs.com/package/codex-spend"
+}
+const { ref, label, value, href, cta } = Astro.props;
+---
+<a class="receipt" href={href} rel="noopener">
+  <span class="receipt__head">
+    <span class="receipt__ref">{ref}</span>
+    <span class="receipt__stamp">RECEIPT</span>
+  </span>
+  <span class="receipt__value">{value}</span>
+  <span class="receipt__label">{label}</span>
+  <span class="receipt__foot">
+    <span class="receipt__cta">{cta}</span>
+    <span class="receipt__arrow" aria-hidden="true">↗</span>
+  </span>
+</a>

@@ -1,0 +1,730 @@
+/* ══════════════════════════════════════════════════════════════════
+   V1 - INK LEDGER
+   Editorial-brutalist broadsheet crossed with a printed audit ledger.
+   Paper #FAF9F6 · ink #1A1A1A · accent #2B4B6F, used sparingly.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── Fonts (self-hosted, same two files as global) ─────────────────── */
+@font-face {
+  font-family: "Fraunces Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 700;
+  src: url("@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* ── Tokens ─────────────────────────────────────────────────────────── */
+:root {
+  --paper:      #FAF9F6;
+  --ink:        #1A1A1A;
+  --ink-band:   #171716;   /* the near-black bands */
+  --secondary:  #6B6B6B;
+  --hairline:   #DAD7CE;   /* ledger rules, a touch stronger than global */
+  --hairline-soft: #E6E4DD;
+  --accent:     #2B4B6F;
+  --paper-dim:  #B7B4AC;   /* muted paper type, for use on ink bands */
+
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-body:    "IBM Plex Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:    ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --shell:      1240px;
+  --gutter:     clamp(1.15rem, 4vw, 3rem);
+}
+
+/* ── Reset / base ───────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 410;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { max-width: 100%; height: auto; }
+
+::selection { background: var(--accent); color: var(--paper); }
+
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 3px;
+}
+
+a { color: var(--accent); }
+.mono { font-family: var(--font-mono); }
+
+/* Prose links inherit the underlined editorial treatment */
+.prose a, .exp-list a, .entry__body a, .footer__body a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  transition: text-decoration-color 120ms ease;
+}
+.prose a:hover, .exp-list a:hover, .entry__body a:hover, .footer__body a:hover {
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--accent);
+}
+
+p { margin: 0 0 1.15rem; max-width: 68ch; }
+p:last-child { margin-bottom: 0; }
+
+/* ════════════════════════════════════════════════════════════════════
+   MASTHEAD BAND
+   ════════════════════════════════════════════════════════════════════ */
+.masthead {
+  background: var(--ink-band);
+  color: var(--paper);
+  border-bottom: 3px solid var(--ink-band);
+}
+.masthead__inner {
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding: 1.15rem var(--gutter);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 2rem;
+  flex-wrap: wrap;
+}
+.masthead__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+  letter-spacing: -0.015em;
+}
+.masthead__edition {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--paper-dim);
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   PAGE SHELL
+   ════════════════════════════════════════════════════════════════════ */
+main {
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+section { padding: clamp(3.25rem, 6vw, 5.5rem) 0; }
+.work, .plate { border-top: 1.5px solid var(--ink); }
+
+/* Reusable common label used inside prose/receipts (kebab hooks) */
+.kicker {
+  margin: 0 0 1.4rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ── Section head (mono eyebrow + serif note) ───────────────────────── */
+.section-head {
+  display: grid;
+  gap: 0.55rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--hairline);
+}
+.section-head__title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.section-head__note {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  font-weight: 380;
+  font-style: italic;
+  color: var(--secondary);
+  max-width: 52ch;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   HERO - the front-page lead.
+   Styling HeroText's default class hooks:
+   .hero__wordmark, h1, .hero__rail (status), .hero__subline,
+   .hero__identity, .hero__filter, .hero__links (.hero__cta/.hero__secondary-link)
+   ════════════════════════════════════════════════════════════════════ */
+.hero {
+  padding-top: clamp(2.25rem, 4vw, 3.5rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+.secondary { color: var(--secondary); font-size: 0.92rem; }
+
+/* Wordmark: the name already leads the masthead band, so it is redundant
+   in the hero. Hidden visually; kept in the DOM for HeroText's integrity. */
+.hero .hero__wordmark {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* The lead headline - big broadsheet Fraunces */
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 560;
+  font-size: clamp(2.6rem, 8vw, 6.6rem);
+  line-height: 0.96;
+  letter-spacing: -0.032em;
+  margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
+  max-width: 17ch;
+  text-wrap: balance;
+}
+.hero h1 a {
+  color: var(--accent);
+  font-style: italic;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.08em;
+  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.hero h1 a:hover { text-decoration-color: var(--accent); }
+
+/* Subline - serif, calmer */
+.hero .hero__subline {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  line-height: 1.4;
+  max-width: 42ch;
+  margin: 0 0 1.5rem;
+}
+.hero .hero__identity { margin: 0 0 0.9rem; }
+.hero .hero__filter {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  color: var(--secondary);
+  border-left: 2px solid var(--accent);
+  padding-left: 0.9rem;
+  max-width: 46ch;
+  margin: 0 0 2rem;
+}
+
+/* Buttons */
+.hero .hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+.hero .hero__cta,
+.hero .hero__secondary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5ch;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  padding: 0.7rem 1.15rem;
+  border: 1.5px solid var(--ink);
+  transition: background 120ms ease, color 120ms ease, transform 120ms ease;
+}
+.hero .hero__cta { background: var(--ink); color: var(--paper); }
+.hero .hero__cta:hover { background: var(--accent); border-color: var(--accent); }
+.hero .hero__secondary-link { background: transparent; color: var(--ink); }
+.hero .hero__secondary-link:hover { background: var(--ink); color: var(--paper); }
+
+/* Status ledger - HeroText's default .hero__rail aside, restyled into a
+   dateline strip: a heavy-topped ruled band directly under the lead. */
+.hero .hero__rail {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--font-mono);
+  margin: clamp(1.75rem, 3vw, 2.5rem) 0 clamp(1.75rem, 3vw, 2.5rem);
+  max-width: 44rem;
+}
+.hero .hero__rail .rail-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--hairline);
+  margin: 0;
+}
+.hero .hero__rail .rail-group:last-child { border-bottom: none; }
+.hero .hero__rail .rail-label {
+  display: inline-block;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.62rem;
+  color: var(--secondary);
+  margin: 0;
+}
+.hero .hero__rail a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.82rem;
+}
+.hero .hero__rail a:hover { text-decoration: underline; }
+
+@media (min-width: 720px) {
+  .hero .hero__rail {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 2rem;
+  }
+  .hero .hero__rail .rail-group {
+    border-bottom: none;
+    border-left: 1px solid var(--hairline);
+    padding: 0.9rem 0 0.9rem 1.1rem;
+  }
+  .hero .hero__rail .rail-group:first-child {
+    border-left: none;
+    padding-left: 0;
+  }
+}
+
+/* Single-column editorial lead. Robust across every width. */
+.hero__lead { display: block; }
+
+/* ════════════════════════════════════════════════════════════════════
+   WORK - the ledger entries (NOT four identical cards)
+   Shared frame: giant marginal numeral + hairline grid.
+   Each variant reflows its body/receipts differently.
+   ════════════════════════════════════════════════════════════════════ */
+.entry {
+  position: relative;
+  padding: clamp(2.25rem, 4vw, 3.25rem) 0;
+  border-top: 1px solid var(--hairline);
+}
+.entry:first-of-type { border-top: 2px solid var(--ink); }
+
+.entry__numeral {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(3.5rem, 12vw, 8.5rem);
+  line-height: 0.8;
+  color: #C9C6BC;              /* warm ghost folio, present but quiet */
+  letter-spacing: -0.04em;
+  user-select: none;
+  margin-bottom: 0.25rem;
+}
+.entry__ref {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin: 0 0 0.5rem;
+}
+.entry__title {
+  font-family: var(--font-display);
+  font-weight: 580;
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem;
+}
+.entry__stack {
+  font-size: 0.76rem;
+  color: var(--secondary);
+  letter-spacing: 0.02em;
+  margin: 0;
+  max-width: 46ch;
+}
+.entry__body { font-size: 1.03rem; }
+.entry__body p { margin: 0 0 1.1rem; }
+
+.live-tag {
+  display: inline-block;
+  margin-top: 0.7rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #2f7d4f;
+}
+.live-tag::first-letter { color: #2f7d4f; }
+
+/* Desktop: three-column ledger. Numeral bleeds into the left margin. */
+@media (min-width: 860px) {
+  .entry {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr) 17rem;
+    column-gap: clamp(1.75rem, 3vw, 3rem);
+    align-items: start;
+  }
+  .entry__numeral {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    text-align: right;
+    margin: -0.4rem 0 0;
+    position: sticky;
+    top: 1.5rem;
+  }
+  .entry__meta   { grid-column: 2; }
+  .entry__body   { grid-column: 2; margin-top: 1.25rem; }
+  .entry__receipts { grid-column: 3; grid-row: 1 / span 3; }
+
+  /* Flagship (No.01): wider prose emphasis, body sits right under meta */
+  .entry--flagship .entry__title { font-size: clamp(2.4rem, 4.6vw, 3.3rem); }
+
+  /* Live (No.02): the figure/screenshot leads; give it room, receipts high */
+  .entry--live .entry__body .demo-figure {
+    margin: 1.25rem 0 0;
+  }
+
+  /* Deep (No.03): the essay. Narrower measure, denser rhythm. */
+  .entry--deep .entry__body { max-width: 62ch; }
+  .entry--deep .entry__body p { margin-bottom: 1.35rem; }
+
+  /* Brief (No.04): deliberately short. Numeral and receipts align to the
+     top like the others; the entry simply carries less prose. */
+  .entry--brief .entry__numeral { grid-row: 1 / span 2; }
+  .entry--brief .entry__body { grid-row: 2; }
+  .entry--brief .entry__receipts { grid-row: 1 / span 2; }
+}
+
+.entry__meta { margin-bottom: 0; }
+.entry__receipts {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.75rem;
+}
+@media (min-width: 860px) {
+  .entry__receipts { margin-top: 0.35rem; }
+}
+
+/* ── Content class hooks from the fragments ─────────────────────────── */
+/* Limitation: the honesty block. The prose already opens with its own
+   plain-language flag ("Honest limitation:", "The catch:", "Stated
+   plainly:"), so no pseudo-label - a marked-off ledger annotation with a
+   heavier ink rule reads it as the caveat filed against the entry. */
+.entry__body .limitation {
+  font-size: 0.94rem;
+  color: var(--ink);
+  border-left: 3px solid var(--ink);
+  padding-left: 1.1rem;
+  margin-top: 1.6rem;
+  max-width: 58ch;
+}
+.entry__body .demo-note,
+.prose .demo-note,
+.prose .receipt-note {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--secondary);
+  background: color-mix(in srgb, var(--hairline) 24%, var(--paper));
+  border: 1px dashed var(--hairline);
+  padding: 0.75rem 0.9rem;
+  margin-top: 1.35rem;
+  line-height: 1.6;
+}
+
+.entry__body .demo-figure { margin: 1.35rem 0; }
+.entry__body .demo-figure img {
+  display: block;
+  border: 1.5px solid var(--ink);
+  width: 100%;
+}
+.entry__body .demo-figure figcaption {
+  margin-top: 0.55rem;
+  font-size: 0.82rem;
+  color: var(--secondary);
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   RECEIPT - the signature element
+   ════════════════════════════════════════════════════════════════════ */
+.receipt {
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-bottom: none;
+  padding: 0.85rem 0.95rem 1.35rem;
+  position: relative;
+  transition: transform 120ms ease;
+}
+/* Torn bottom edge drawn as a separate scalloped strip so the box border
+   stays crisp on three sides (no clipped-border artifacts). */
+.receipt::after {
+  content: "";
+  position: absolute;
+  left: -1px;                     /* cover the side borders' width */
+  right: -1px;
+  bottom: -9px;
+  height: 10px;
+  background: var(--ink);         /* the ink edge of the torn paper */
+  clip-path: polygon(
+    0 0, 100% 0,
+    100% 40%,
+    96% 100%, 92% 40%, 88% 100%, 84% 40%, 80% 100%, 76% 40%,
+    72% 100%, 68% 40%, 64% 100%, 60% 40%, 56% 100%, 52% 40%,
+    48% 100%, 44% 40%, 40% 100%, 36% 40%, 32% 100%, 28% 40%,
+    24% 100%, 20% 40%, 16% 100%, 12% 40%, 8% 100%, 4% 40%, 0 100%
+  );
+}
+/* Paper-colored scallop just inside, so the visible tear reads as paper
+   with a thin ink deckle. */
+.receipt::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  bottom: -8px;
+  height: 9px;
+  background: var(--paper);
+  clip-path: polygon(
+    0 0, 100% 0,
+    100% 30%,
+    96% 90%, 92% 30%, 88% 90%, 84% 30%, 80% 90%, 76% 30%,
+    72% 90%, 68% 30%, 64% 90%, 60% 30%, 56% 90%, 52% 30%,
+    48% 90%, 44% 30%, 40% 90%, 36% 30%, 32% 90%, 28% 30%,
+    24% 90%, 20% 30%, 16% 90%, 12% 30%, 8% 90%, 4% 30%, 0 90%
+  );
+  z-index: 1;
+}
+.receipt:hover { transform: translateY(-2px); }
+.receipt:focus-visible { outline-offset: 4px; }
+
+.receipt__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px dashed var(--hairline);
+}
+.receipt__ref { color: var(--accent); font-weight: 600; }
+.receipt__stamp {
+  border: 1px solid var(--hairline);
+  padding: 0.1rem 0.4rem;
+}
+.receipt__value {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 560;
+  font-size: 1.65rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.receipt__label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--secondary);
+  margin-top: 0.25rem;
+  line-height: 1.35;
+}
+.receipt__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--hairline);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+}
+.receipt__cta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.receipt__arrow { flex: none; }
+
+/* ════════════════════════════════════════════════════════════════════
+   PLATES - prose sections (build / experience / about / contact)
+   ════════════════════════════════════════════════════════════════════ */
+.plate__body { max-width: 100%; }
+.prose { font-size: 1.06rem; max-width: 70ch; }
+.prose p { margin: 0 0 1.2rem; }
+.prose--about p:first-child {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+  line-height: 1.4;
+  max-width: 30ch;
+  color: var(--ink);
+}
+
+@media (min-width: 860px) {
+  .plate {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    column-gap: clamp(1.75rem, 3vw, 3rem);
+    align-items: start;
+  }
+  .plate > .section-head { grid-column: 2; }
+  .plate > .plate__body { grid-column: 2; }
+  /* Reuse the numeral gutter as a quiet marginal marker column */
+  .plate .section-head { position: relative; }
+  .plate .section-head::before {
+    content: "";
+    position: absolute;
+    left: calc(-8.5rem - clamp(1.75rem, 3vw, 3rem));
+    top: 0.1rem;
+    width: 8.5rem;
+    text-align: right;
+  }
+}
+
+/* Prose hooks reused in the plates */
+.prose .receipt-note,
+.plate__body .demo-note {
+  max-width: 60ch;
+}
+
+/* Experience list */
+.exp-list .exp-entry { margin: 0; }
+.exp-list .exp-entry__role {
+  font-family: var(--font-display);
+  font-weight: 560;
+  font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.75rem;
+}
+.exp-list hr {
+  border: none;
+  border-top: 1px solid var(--hairline);
+  margin: 2.25rem 0;
+}
+.exp-list .exp-entry p { max-width: 68ch; }
+
+/* Contact link list */
+.plate--contact .link-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.6rem 0 0;
+  display: grid;
+  gap: 0;
+  max-width: 34rem;
+  border-top: 1px solid var(--ink);
+}
+.plate--contact .link-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0.2rem;
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+.plate--contact .link-list a {
+  color: var(--accent);
+  font-weight: 500;
+}
+.plate--contact .works-today {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2f7d4f;
+}
+
+/* TodoSlot hooks - read as deliberate "to be added", ledger style */
+.todo-slot--inline {
+  font-family: var(--font-mono) !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.04em;
+  color: var(--secondary) !important;
+  border: 1px dashed var(--hairline) !important;
+  border-radius: 0 !important;
+  padding: 0.08em 0.45em !important;
+  text-transform: uppercase;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   WINS strip (renders only when populated) - ledger row treatment
+   ════════════════════════════════════════════════════════════════════ */
+#wins { border-top: 1.5px solid var(--ink); }
+.wins-list { margin-top: 1.5rem; border-top: 1px solid var(--ink); }
+.wins-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.25rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+.wins-row .year { color: var(--secondary); }
+.wins-row .event { font-weight: 600; font-family: var(--font-body); }
+.wins-proof { color: var(--accent); margin-left: auto; }
+
+/* ════════════════════════════════════════════════════════════════════
+   FOOTER BAND - the colophon
+   ════════════════════════════════════════════════════════════════════ */
+.footer {
+  background: var(--ink-band);
+  color: var(--paper-dim);
+  border-top: 4px solid var(--ink-band);
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+.footer__inner {
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 5vw, 3.75rem) var(--gutter);
+  display: grid;
+  gap: 1.5rem;
+}
+.footer__mark {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+.footer__body {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.9;
+}
+.footer__body p { max-width: 72ch; margin: 0 0 0.5rem; }
+.footer__body a { color: var(--paper); text-decoration-color: var(--paper-dim); }
+.footer__body a:hover { text-decoration-color: var(--paper); }
+
+@media (min-width: 860px) {
+  .footer__inner {
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    column-gap: clamp(1.75rem, 3vw, 3rem);
+    align-items: start;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   MOTION
+   ════════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

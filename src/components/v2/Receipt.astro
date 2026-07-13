@@ -1,0 +1,60 @@
+---
+/**
+ * Receipt.astro — the V2 signature element.
+ * Renders the real, audited proof links for a project as a terminal-legible
+ * receipt: a command line, then column-aligned key/value rows (label, value,
+ * link). Every row is a real link or a real fact from meta.ts — no invented
+ * numbers, no fake output.
+ */
+import type { ProjectMeta } from "../../content/meta";
+
+interface Props {
+  project: ProjectMeta;
+}
+const { project } = Astro.props as Props;
+
+type Row = { key: string; label?: string; href?: string; num?: string };
+const rows: Row[] = [];
+
+rows.push({ key: "stack", label: project.stack });
+
+if (project.proofHref) {
+  // proofLabel encodes a real, audited number ("1,400+ downloads")
+  const label = project.proofLabel ?? "npm";
+  const numMatch = label.match(/^([\d,]+\+?)\s*(.*)$/);
+  rows.push({
+    key: "downloads",
+    href: project.proofHref,
+    num: numMatch ? numMatch[1] : undefined,
+    label: numMatch ? numMatch[2] : label,
+  });
+}
+if (project.liveHref) {
+  rows.push({ key: "live", href: project.liveHref, label: project.liveHref.replace(/^https?:\/\//, "") });
+}
+if (project.repoHref) {
+  rows.push({ key: "source", href: project.repoHref, label: project.repoHref.replace(/^https?:\/\/(www\.)?/, "") });
+}
+for (const l of project.extraLinks ?? []) {
+  rows.push({ key: l.label, href: l.href, label: l.href.replace(/^https?:\/\/(www\.)?/, "") });
+}
+---
+<div class="receipt" role="table" aria-label={`Proof links for ${project.title}`}>
+  <div class="receipt__cmd"><span class="sigil">$</span>proof --project {project.id}</div>
+  <div class="receipt__rows">
+    {rows.map((r) => (
+      <div class="receipt__row" role="row">
+        <span class="receipt__key" role="cell">{r.key}</span>
+        <span class="receipt__val" role="cell">
+          {r.href ? (
+            <a href={r.href} rel="noopener">
+              {r.num && <span class="num">{r.num} </span>}{r.label}
+            </a>
+          ) : (
+            <>{r.num && <span class="num">{r.num} </span>}{r.label}</>
+          )}
+        </span>
+      </div>
+    ))}
+  </div>
+</div>

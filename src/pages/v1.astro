@@ -1,0 +1,242 @@
+---
+import "../styles/v1.css";
+
+import HeroText      from "../content/HeroText.astro";
+import CodexSpendBody from "../content/CodexSpendBody.astro";
+import LeadPilotBody  from "../content/LeadPilotBody.astro";
+import VidWiseBody    from "../content/VidWiseBody.astro";
+import OmxBody        from "../content/OmxBody.astro";
+import HowIBuildBody  from "../content/HowIBuildBody.astro";
+import ExperienceBody from "../content/ExperienceBody.astro";
+import AboutBody      from "../content/AboutBody.astro";
+import ContactBody    from "../content/ContactBody.astro";
+import FooterBody     from "../content/FooterBody.astro";
+
+import Wins    from "../components/Wins.astro";
+import Receipt from "../components/v1/Receipt.astro";
+
+import { projects } from "../content/meta";
+const [codexSpend, leadPilot, vidWise, omxCmd] = projects;
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>V1 draft</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/_astro/fraunces-latin-wght-normal.woff2" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/_astro/ibm-plex-sans-latin-wght-normal.woff2" />
+</head>
+<body>
+  <!-- ══ Masthead band ═══════════════════════════════════════════════ -->
+  <header class="masthead" role="banner">
+    <div class="masthead__inner">
+      <p class="masthead__name">Rishet&nbsp;Mehra</p>
+      <p class="masthead__edition mono">
+        <span>The&nbsp;Ledger&nbsp;Edition</span>
+        <span aria-hidden="true">·</span>
+        <span>Delhi</span>
+        <span aria-hidden="true">·</span>
+        <span>July&nbsp;2026</span>
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <!-- ══ A. Hero - the front-page lead ═════════════════════════════
+         HeroText is rendered with its own default slots (its single
+         source of copy); V1 styles those class hooks. -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero__lead">
+        <p class="kicker mono">Developer tools · shipped, not slideware</p>
+        <HeroText />
+      </div>
+    </section>
+
+    <!-- ══ B. Work: the ledger ══════════════════════════════════════ -->
+    <section class="work" aria-labelledby="work-heading">
+      <div class="section-head">
+        <h2 id="work-heading" class="section-head__title mono">Work: the ledger</h2>
+        <p class="section-head__note">Four entries. Each claim on this page is filed with its receipt.</p>
+      </div>
+
+      <!-- No. 01 - codex-spend · prose-first, the flagship -->
+      <article class="entry entry--flagship" id={codexSpend.id} aria-labelledby="e1-title">
+        <div class="entry__numeral" aria-hidden="true">01</div>
+        <div class="entry__meta">
+          <p class="entry__ref mono">No. 01 / npm CLI</p>
+          <h3 id="e1-title" class="entry__title">{codexSpend.title}</h3>
+          <p class="entry__stack mono">{codexSpend.stack}</p>
+        </div>
+        <div class="entry__body">
+          <CodexSpendBody />
+        </div>
+        <aside class="entry__receipts">
+          <Receipt
+            ref="NPM-01"
+            value="1,400+"
+            label="downloads on npm, public"
+            href={codexSpend.proofHref!}
+            cta="npmjs.com/package/codex-spend"
+          />
+          <Receipt
+            ref="SRC-01"
+            value="Source"
+            label="the CLI, in full"
+            href={codexSpend.repoHref!}
+            cta="github.com/rishet11/codex-spend"
+          />
+        </aside>
+      </article>
+
+      <!-- No. 02 - LeadPilot · live, leads with the screenshot -->
+      <article class="entry entry--live" id={leadPilot.id} aria-labelledby="e2-title">
+        <div class="entry__numeral" aria-hidden="true">02</div>
+        <div class="entry__meta">
+          <p class="entry__ref mono">No. 02 / live app</p>
+          <h3 id="e2-title" class="entry__title">{leadPilot.title}</h3>
+          <p class="entry__stack mono">{leadPilot.stack}</p>
+          <span class="live-tag mono">● live now</span>
+        </div>
+        <div class="entry__body">
+          <LeadPilotBody />
+        </div>
+        <aside class="entry__receipts">
+          <Receipt
+            ref="LIVE-02"
+            value="Open it"
+            label="running, no sign-in"
+            href={leadPilot.liveHref!}
+            cta="lead-pilot-ten.vercel.app"
+          />
+          <Receipt
+            ref="SRC-02"
+            value="Source"
+            label="the whole app"
+            href={leadPilot.repoHref!}
+            cta="github.com/rishet11/LeadPilot"
+          />
+        </aside>
+      </article>
+
+      <!-- No. 03 - VidWise · deep, the technical essay -->
+      <article class="entry entry--deep" id={vidWise.id} aria-labelledby="e3-title">
+        <div class="entry__numeral" aria-hidden="true">03</div>
+        <div class="entry__meta">
+          <p class="entry__ref mono">No. 03 / evaluation, deep</p>
+          <h3 id="e3-title" class="entry__title">{vidWise.title}</h3>
+          <p class="entry__stack mono">{vidWise.stack}</p>
+        </div>
+        <div class="entry__body">
+          <VidWiseBody />
+        </div>
+        <aside class="entry__receipts">
+          <Receipt
+            ref="EVAL-03"
+            value="Harness"
+            label="metrics, defined & versioned"
+            href={vidWise.extraLinks![0].href}
+            cta="benchmarks/, the eval harness"
+          />
+          <Receipt
+            ref="SRC-03"
+            value="Source"
+            label="runs locally with Docker"
+            href={vidWise.repoHref!}
+            cta="github.com/rishet11/VidWise-AI"
+          />
+        </aside>
+      </article>
+
+      <!-- No. 04 - omx-cmd · deliberately short -->
+      <article class="entry entry--brief" id={omxCmd.id} aria-labelledby="e4-title">
+        <div class="entry__numeral" aria-hidden="true">04</div>
+        <div class="entry__meta">
+          <p class="entry__ref mono">No. 04 / npm CLI, brief</p>
+          <h3 id="e4-title" class="entry__title">{omxCmd.title}</h3>
+          <p class="entry__stack mono">{omxCmd.stack}</p>
+        </div>
+        <div class="entry__body">
+          <OmxBody />
+        </div>
+        <aside class="entry__receipts">
+          <Receipt
+            ref="NPM-04"
+            value="780+"
+            label="downloads on npm, public"
+            href={omxCmd.proofHref!}
+            cta="npmjs.com/package/omx-cmd"
+          />
+          <Receipt
+            ref="SRC-04"
+            value="Source"
+            label="the converter + MCP server"
+            href={omxCmd.repoHref!}
+            cta="github.com/Rishet11/OmniCommand"
+          />
+        </aside>
+      </article>
+    </section>
+
+    <!-- ══ C. How I build ════════════════════════════════════════════ -->
+    <section class="plate" aria-labelledby="build-heading">
+      <div class="section-head">
+        <h2 id="build-heading" class="section-head__title mono">How I build with AI</h2>
+        <p class="section-head__note">Directed, gated, and metered: the method behind the ledger.</p>
+      </div>
+      <div class="plate__body prose">
+        <HowIBuildBody />
+      </div>
+    </section>
+
+    <!-- ══ D. Experience ═════════════════════════════════════════════ -->
+    <section class="plate" aria-labelledby="exp-heading">
+      <div class="section-head">
+        <h2 id="exp-heading" class="section-head__title mono">Experience</h2>
+        <p class="section-head__note">Where the work was done under someone else's roof.</p>
+      </div>
+      <div class="plate__body exp-list">
+        <ExperienceBody />
+      </div>
+    </section>
+
+    <!-- ══ E. Wins (renders nothing while empty) ═════════════════════ -->
+    <Wins />
+
+    <!-- ══ F. About ══════════════════════════════════════════════════ -->
+    <section class="plate plate--about" aria-labelledby="about-heading">
+      <div class="section-head">
+        <h2 id="about-heading" class="section-head__title mono">About</h2>
+        <p class="section-head__note">The short version, in the first person.</p>
+      </div>
+      <div class="plate__body prose prose--about">
+        <AboutBody />
+      </div>
+    </section>
+
+    <!-- ══ G. Contact - the closing entry ════════════════════════════ -->
+    <section class="plate plate--contact" aria-labelledby="contact-heading">
+      <div class="section-head">
+        <h2 id="contact-heading" class="section-head__title mono">Contact</h2>
+        <p class="section-head__note">The reply this page is trying to earn.</p>
+      </div>
+      <div class="plate__body prose">
+        <ContactBody />
+      </div>
+    </section>
+  </main>
+
+  <!-- ══ Footer band - the colophon ══════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+      <p class="footer__mark mono">Rishet Mehra · The Ledger</p>
+      <div class="footer__body">
+        <FooterBody />
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
