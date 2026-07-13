@@ -7,58 +7,38 @@ import TodoSlot from "./TodoSlot.astro";
   </h2>
 
   <p>
-    I use coding agents every day, and I run them on a leash. Before an agent writes
-    anything I get it to plan, then it works against a verification bar I set, and I gate
-    the output at points where a wrong turn would be expensive to unwind. I also watch what
-    it costs: codex-spend is the tool I built to keep myself honest about the token budget,
+    I use coding agents every day, usually more than one at a time, and I direct them rather
+    than babysit them. The honest version: I let an agent run where a mistake is cheap, and I
+    gate hard at the points where a wrong turn would be expensive to unwind. I also watch what
+    it costs. codex-spend is the tool I built to keep myself honest about the token budget,
     because directing an agent well and burning tokens carelessly are two different skills.
-    A third party looked at my sessions and wrote it up in a
-    <a href="https://paxel.ycombinator.com/results/u9vvqihy" rel="noopener">Paxel Builder Report</a>,
-    which reads about the same: planning before executing, directing more than one agent,
-    checking output against a bar rather than trusting it.
+    Paxel, a Y Combinator tool that analyzes coding agent sessions, read mine and wrote the
+    pattern up in a
+    <a href="https://paxel.ycombinator.com/results/u9vvqihy" rel="noopener">Builder Report</a>.
+    I am linking the full thing rather than quoting the flattering parts; it is one click away
+    and it does not pretend I deliberate over every keystroke.
   </p>
 
-  <!-- Paxel Builder Report screenshot.
-       Gates on: a dated, cropped screenshot of Decision Patterns and Strengths sections.
-       Until the asset is supplied, this placeholder renders. -->
-  <figure class="paxel-figure">
-    <TodoSlot label="Paxel report: Decision Patterns + Strengths (dated snapshot)" />
-    <figcaption class="secondary">
-      A snapshot of the report's Decision Patterns and Strengths is going here. For now the
-      full report is one click away:
-      <a href="https://paxel.ycombinator.com/results/u9vvqihy" rel="noopener">paxel.ycombinator.com/results/u9vvqihy</a>.
-    </figcaption>
-  </figure>
+  <!-- Paxel snapshot slot removed per ANTI_AI_AUDIT.md F5; ASSETS_NEEDED waiver says the
+       text link ships alone. When paxel-decision-patterns-strengths-*.webp is supplied,
+       reinstate a <figure> here with a dated caption linking to the full report. -->
 
-  <!-- Recursive receipt slot (spec §4F): intentionally empty.
+  <!-- Recursive receipt (spec §4F): intentionally empty, compact note.
        This build ran in Claude Code, not Codex CLI, so no real codex-spend receipt
-       of this build exists. Nothing is staged or fabricated. Slot ships empty by design. -->
-  <figure class="receipt-figure">
-    <TodoSlot label="codex-spend receipt for building this site" />
-    <figcaption class="secondary">
-      I wanted to close the loop and drop a codex-spend receipt for the tokens this very site
-      cost to build. This one was built in Claude Code, not Codex, so there is no honest receipt
-      to show. I would rather leave the seat empty than fake one.
-    </figcaption>
-  </figure>
+       of this build exists. Nothing is staged or fabricated. TODO: fill only with a
+       real artifact. -->
+  <p class="receipt-note secondary">
+    <TodoSlot label="codex-spend receipt for this site" inline />
+    I wanted to close the loop with a codex-spend receipt for the tokens this site cost to
+    build. It was built in Claude Code, not Codex, so there is no honest receipt to show yet.
+    I would rather leave the seat empty than fake one.
+  </p>
 </section>
 
 <style>
-  .paxel-figure,
-  .receipt-figure {
-    margin: var(--space-lg) 0 0;
-  }
-  .paxel-figure figcaption,
-  .receipt-figure figcaption {
-    margin-top: 0.5rem;
+  .receipt-note {
+    margin-top: var(--space-lg);
     font-size: 0.85rem;
-  }
-  /* When the real screenshot image is inserted, constrain it */
-  .paxel-figure img {
-    max-width: 100%;
-    height: auto;
-    border: 1px solid var(--color-hairline);
-    border-radius: 2px;
-    display: block;
+    max-width: 60ch;
   }
 </style>

@@ -15,16 +15,17 @@ import TodoSlot from "./TodoSlot.astro";
 
   <ul class="link-list">
     <li>
-      <span class="contact-item">Email <TodoSlot label="email address" inline /></span>
-    </li>
-    <li>
-      <span class="contact-item">Resume <TodoSlot label="resume PDF" inline /></span>
-    </li>
-    <li>
       <a href="https://github.com/rishet11" rel="noopener">GitHub</a>
+      <span class="works-today secondary">works today</span>
     </li>
     <li>
-      <span class="contact-item">LinkedIn <TodoSlot label="LinkedIn URL" inline /></span>
+      <span class="contact-item">Email <TodoSlot label="on its way" inline /></span>
+    </li>
+    <li>
+      <span class="contact-item">Resume <TodoSlot label="being typeset" inline /></span>
+    </li>
+    <li>
+      <span class="contact-item">LinkedIn <TodoSlot label="on its way" inline /></span>
     </li>
   </ul>
 </section>
@@ -38,5 +39,9 @@ import TodoSlot from "./TodoSlot.astro";
     align-items: baseline;
     gap: 0.4em;
     color: var(--color-secondary);
+  }
+  .works-today {
+    font-size: 0.8rem;
+    margin-left: 0.4em;
   }
 </style>
