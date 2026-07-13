@@ -1,0 +1,41 @@
+---
+import TodoSlot from "./TodoSlot.astro";
+---
+<section id="contact" aria-labelledby="contact-heading">
+  <h2 id="contact-heading">
+    <!-- COPY: heading, e.g. "Get in touch" -->
+    <!-- COPY: contact heading -->
+  </h2>
+
+  <p>
+    <!-- COPY: the single ask, stated plainly (spec §5G). -->
+    <!-- COPY: contact ask paragraph -->
+  </p>
+
+  <ul class="link-list">
+    <li>
+      <a href="mailto:placeholder@example.com">
+        <!-- COPY: Rishet's email address -->
+        <TodoSlot label="email address" inline />
+      </a>
+    </li>
+    <li>
+      <a href="#" rel="noopener">
+        <!-- COPY: resume PDF link -->
+        <TodoSlot label="resume PDF" inline />
+      </a>
+    </li>
+    <li>
+      <a href="https://github.com/rishet11" rel="noopener">GitHub</a>
+    </li>
+    <li>
+      <a href="https://linkedin.com/in/rishetmehra" rel="noopener">LinkedIn</a>
+    </li>
+  </ul>
+</section>
+
+<style>
+  .link-list {
+    margin-top: var(--space-md);
+  }
+</style>

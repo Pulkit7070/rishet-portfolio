@@ -1,0 +1,232 @@
+---
+import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION } from "../config";
+import "../styles/global.css";
+
+import Hero        from "../components/Hero.astro";
+import Project     from "../components/Project.astro";
+import HowIBuild   from "../components/HowIBuild.astro";
+import Experience  from "../components/Experience.astro";
+import Wins        from "../components/Wins.astro";
+import About       from "../components/About.astro";
+import Contact     from "../components/Contact.astro";
+import TodoSlot    from "../components/TodoSlot.astro";
+
+const canonicalURL = SITE_URL + "/";
+
+// JSON-LD Person block (spec §10)
+const personLD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Rishet Mehra",
+  "url": SITE_URL,
+  "sameAs": [
+    "https://github.com/rishet11",
+    "https://www.linkedin.com/in/rishetmehra",
+    "https://www.npmjs.com/~rishet11"
+  ]
+});
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>{SITE_TITLE}</title>
+  <meta name="description" content={SITE_DESCRIPTION} />
+  <link rel="canonical" href={canonicalURL} />
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content={canonicalURL} />
+  <meta property="og:title"       content={SITE_TITLE} />
+  <meta property="og:description" content={SITE_DESCRIPTION} />
+  <!-- COPY: og:image — generate a 1200x630 text-based OG card (spec §10, satori tooling in §15) -->
+  <!-- <meta property="og:image" content={`${SITE_URL}/og.png`} /> -->
+
+  <!-- Twitter card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content={SITE_TITLE} />
+  <meta name="twitter:description" content={SITE_DESCRIPTION} />
+
+  <!-- Favicon placeholder -->
+  <!-- COPY: replace with a real favicon once available -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <!-- Font preloads: stable paths produced by astro.config.mjs rollupOptions -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/_astro/fraunces-latin-wght-normal.woff2" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/_astro/ibm-plex-sans-latin-wght-normal.woff2" />
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json" set:html={personLD}></script>
+</head>
+<body>
+  <main>
+    <!-- ── A. Hero ───────────────────────────────────────────────────── -->
+    <Hero />
+
+    <!-- ── B. Featured work (the spine) ─────────────────────────────── -->
+    <section id="work" aria-labelledby="work-heading">
+      <h2 id="work-heading">
+        <!-- COPY: section heading, e.g. "Work" or "Projects" -->
+        <!-- COPY: work section heading -->
+      </h2>
+
+      <!--
+        1. codex-spend — prose-first, opens with personal reason + download number
+           (spec §6A: "I kept blowing my Codex budget, so ...")
+      -->
+      <Project
+        id="codex-spend"
+        variant="default"
+        title="codex-spend"
+        stack="Node.js, TypeScript — published on npm"
+        proofLabel="1,400+ downloads"
+        proofHref="https://www.npmjs.com/package/codex-spend"
+        repoHref="https://github.com/rishet11/codex-spend"
+      >
+        <p>
+          <!-- COPY: codex-spend story.
+               Opens with the personal reason (his own token spend exploding).
+               Then the download number (1,400+, linked to npm — link is in proofHref prop above).
+               Then what it does: CLI that reads local Codex session files and reports token burn.
+               Then a screenshot / terminal recording placeholder.
+               Then stack line (above, via prop).
+               Then honest limitation: cost estimates are estimates; reads only local session data. -->
+          <!-- COPY: codex-spend prose -->
+        </p>
+
+        <!-- Terminal recording / screenshot placeholder -->
+        <figure class="demo-figure">
+          <TodoSlot label="codex-spend terminal recording or screenshot" />
+          <figcaption class="secondary">
+            <!-- COPY: demo caption -->
+            <!-- COPY: terminal demo caption -->
+          </figcaption>
+        </figure>
+
+        <p class="limitation">
+          <!-- COPY: honest limitation.
+               E.g. "Cost estimates are estimates; the CLI reads only local session data and
+               cannot account for API calls made outside Codex." -->
+          <!-- COPY: codex-spend limitation -->
+        </p>
+      </Project>
+
+      <!--
+        2. LeadPilot — variant "live", lead with live link + screenshot (spec §6A)
+      -->
+      <Project
+        id="leadpilot"
+        variant="live"
+        title="LeadPilot"
+        stack="Next.js, Vercel — live app"
+        liveHref="https://lead-pilot-ten.vercel.app"
+        repoHref="https://github.com/rishet11/LeadPilot"
+      >
+        <p>
+          <!-- COPY: LeadPilot.
+               Opens with live link and "here is what it does, go press the button."
+               Describe it as it presents: a local-business data workspace.
+               Honest that it is a working prototype, not a company.
+               No users claim. Screenshot placeholder below. -->
+          <!-- COPY: LeadPilot prose -->
+        </p>
+
+        <figure class="demo-figure">
+          <TodoSlot label="LeadPilot screenshot of preview form" />
+        </figure>
+
+        <p class="limitation">
+          <!-- COPY: LeadPilot honest limitation -->
+          <!-- COPY: LeadPilot limitation -->
+        </p>
+      </Project>
+
+      <!--
+        3. VidWise AI — variant "deep", long technical writeup, no metric numbers (spec §6C)
+      -->
+      <Project
+        id="vidwise"
+        variant="deep"
+        title="VidWise AI"
+        stack="Python 3.11, Streamlit, FAISS, Google Gemini 2.5-flash, Supadata, Docker, pytest, GitHub Actions CI"
+        repoHref="https://github.com/rishet11/VidWise-AI"
+      >
+        <!--
+          COPY: VidWise depth case study (spec §6C).
+          Structure (vary from others — this is the long one):
+            1. The technical problem: answering questions over long video transcripts
+               without hallucinating a citation, and knowing when the answer is not there.
+            2. The retrieval approach and the cap of 3 LLM calls per question as a
+               cost-and-honesty constraint.
+            3. The evaluation as the centerpiece: custom harness (NOT RAGAS), measures
+               chunk recall@K (Wilson 95% CIs), citation accuracy (Wilson CIs),
+               correct abstention on negative queries, mean latency.
+            4. The zero-committed-metrics-by-policy line: no score is published until
+               reproduced from a versioned run artifact.
+            5. Honest limitation: the evaluation framework is built and the metrics are
+               defined, but the public metric values are not published yet, on purpose.
+            NEVER: print any faithfulness/answer-relevancy/NDCG/MRR figure.
+            NEVER: call it a RAGAS pipeline.
+        -->
+        <p>
+          <!-- COPY: VidWise problem + approach -->
+          <!-- COPY: VidWise prose part 1: technical problem and retrieval approach -->
+        </p>
+        <p>
+          <!-- COPY: VidWise evaluation discipline -->
+          <!-- COPY: VidWise prose part 2: evaluation harness and zero-metrics-by-policy -->
+        </p>
+        <p class="limitation">
+          <!-- COPY: VidWise limitation (the honest published-metrics-pending line) -->
+          <!-- COPY: VidWise limitation -->
+        </p>
+      </Project>
+
+      <!--
+        4. omx-cmd — deliberately short (~4 sentences) (spec §6A)
+      -->
+      <Project
+        id="omx-cmd"
+        variant="default"
+        title="omx-cmd"
+        stack="Node.js — published on npm, optional MCP server"
+        proofLabel="784 downloads (last 12 months)"
+        proofHref="https://www.npmjs.com/package/omx-cmd"
+        repoHref="https://github.com/rishet11/omx-cmd"
+      >
+        <p>
+          <!-- COPY: omx-cmd short write-up (~4 sentences, spec §6A).
+               What it is (local-first NL file conversion CLI), that it is published,
+               the download count (784 last 12 months, linked — link in proofHref prop),
+               one line on the optional MCP server (README confirms it).
+               Do not repeat codex-spend framing. -->
+          <!-- COPY: omx-cmd prose -->
+        </p>
+
+        <p class="limitation">
+          <!-- COPY: omx-cmd honest limitation -->
+          <!-- COPY: omx-cmd limitation -->
+        </p>
+      </Project>
+    </section>
+
+    <!-- ── C. How I build with AI ─────────────────────────────────────── -->
+    <HowIBuild />
+
+    <!-- ── D. Experience ──────────────────────────────────────────────── -->
+    <Experience />
+
+    <!-- ── E. Wins (renders nothing if wins.json is empty) ───────────── -->
+    <Wins />
+
+    <!-- ── F. About ───────────────────────────────────────────────────── -->
+    <About />
+
+    <!-- ── G. Contact ─────────────────────────────────────────────────── -->
+    <Contact />
+  </main>
+</body>
+</html>

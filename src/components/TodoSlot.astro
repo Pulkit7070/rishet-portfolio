@@ -1,0 +1,37 @@
+---
+interface Props {
+  label: string;
+  inline?: boolean;
+}
+const { label, inline = false } = Astro.props;
+---
+{inline ? (
+  <span class="todo-slot todo-slot--inline">[{label}]</span>
+) : (
+  <div class="todo-slot todo-slot--block" aria-label={`Placeholder: ${label}`}>
+    <span class="todo-slot__label">{label}</span>
+  </div>
+)}
+
+<style>
+  .todo-slot--block {
+    border: 1px solid var(--color-hairline);
+    border-radius: 3px;
+    padding: 0.5rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-secondary);
+    background: color-mix(in srgb, var(--color-hairline) 30%, var(--color-bg));
+    display: inline-block;
+  }
+  .todo-slot--inline {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    color: var(--color-secondary);
+    border: 1px solid var(--color-hairline);
+    border-radius: 2px;
+    padding: 0.1em 0.3em;
+    vertical-align: middle;
+  }
+  .todo-slot__label::before { content: "TODO: "; }
+</style>

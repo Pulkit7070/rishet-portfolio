@@ -1,0 +1,149 @@
+/* ─── Fonts: latin subset only, two files total ───────────────────── */
+/* Only the latin wght file is referenced; other subsets are excluded.
+   Browsers will only request this file for latin text. */
+@font-face {
+  font-family: "Fraunces Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 700;
+  src: url("@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* ─── Design tokens (spec §8) ─────────────────────────────────────── */
+:root {
+  /* Colors */
+  --color-bg:          #FAF9F6;
+  --color-text:        #1A1A1A;
+  --color-secondary:   #6B6B6B;
+  --color-hairline:    #E6E4DD;
+  --color-accent:      #2B4B6F;
+
+  /* Typography */
+  --font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body:    "IBM Plex Sans Variable", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:    ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Layout */
+  --content-width: 700px;
+  --space-section:  5rem;
+  --space-lg:       2.5rem;
+  --space-md:       1.5rem;
+  --space-sm:       0.75rem;
+}
+
+/* ─── Reset ───────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Base typography ─────────────────────────────────────────────── */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0 0 var(--space-sm);
+  letter-spacing: -0.02em;
+}
+h1 { font-size: clamp(2rem, 5vw, 3rem); }
+h2 { font-size: clamp(1.25rem, 3vw, 1.75rem); }
+h3 { font-size: 1.1rem; }
+
+p  { margin: 0 0 var(--space-md); }
+p:last-child { margin-bottom: 0; }
+
+a {
+  color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+code, pre, .stack {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+/* ─── Layout ──────────────────────────────────────────────────────── */
+main {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ─── Section dividers ────────────────────────────────────────────── */
+section {
+  padding: var(--space-section) 0;
+}
+section + section {
+  border-top: 1px solid var(--color-hairline);
+}
+
+/* ─── Secondary / caption text ───────────────────────────────────── */
+.secondary {
+  color: var(--color-secondary);
+  font-size: 0.9rem;
+}
+
+/* ─── Stack line ──────────────────────────────────────────────────── */
+.stack {
+  color: var(--color-secondary);
+  margin: var(--space-sm) 0;
+}
+
+/* ─── Optional fade-in (respects prefers-reduced-motion) ─────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    animation: fadeIn 0.5s ease both;
+  }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Hairline rule ───────────────────────────────────────────────── */
+hr {
+  border: none;
+  border-top: 1px solid var(--color-hairline);
+  margin: var(--space-lg) 0;
+}
+
+/* ─── Links list (contact, nav) ───────────────────────────────────── */
+.link-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+/* ─── Wins strip ──────────────────────────────────────────────────── */
+.wins-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-hairline);
+  font-size: 0.9rem;
+}
+.wins-row:first-child { border-top: 1px solid var(--color-hairline); }
+.wins-row .year { color: var(--color-secondary); }

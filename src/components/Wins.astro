@@ -1,0 +1,43 @@
+---
+import type { Win } from "../types";
+import winsData from "../data/wins.json";
+
+// Cast the JSON import to typed array
+const wins = winsData as Win[];
+
+// If the array is empty, render nothing at all (no heading, no placeholder).
+// This is intentional: the section only exists when proof exists.
+---
+{wins.length > 0 && (
+  <section id="wins" aria-labelledby="wins-heading">
+    <h2 id="wins-heading">
+      <!-- COPY: heading, e.g. "Recognition" or "Wins" -->
+      Recognition
+    </h2>
+    <p class="secondary">
+      <!-- COPY: brief framing line, e.g. "Each entry links to a certificate or result screenshot." -->
+    </p>
+
+    <div role="list" class="wins-list">
+      {wins.map((win) => (
+        <div role="listitem" class="wins-row">
+          <span class="year">{win.year}</span>
+          <span class="event">{win.event}</span>
+          <span class="result">{win.result}</span>
+          {win.proof && (
+            <a href={win.proof} rel="noopener" class="wins-proof">proof</a>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .wins-list { margin-top: var(--space-md); }
+  .wins-proof {
+    font-size: 0.8rem;
+    font-family: var(--font-mono);
+  }
+  .event { font-weight: 500; }
+</style>

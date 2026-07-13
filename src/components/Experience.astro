@@ -1,0 +1,101 @@
+---
+import TodoSlot from "./TodoSlot.astro";
+---
+<section id="experience" aria-labelledby="experience-heading">
+  <h2 id="experience-heading">
+    <!-- COPY: section heading, e.g. "Experience" -->
+    <!-- COPY: experience heading -->
+  </h2>
+
+  <!-- Zanista AI -->
+  <article class="exp-entry">
+    <header class="exp-entry__header">
+      <h3 class="exp-entry__role">
+        <!-- COPY: role title, e.g. "Software Engineering Intern, Zanista AI" -->
+        <!-- COPY: Zanista role -->
+      </h3>
+      <span class="exp-entry__period secondary">
+        <!-- COPY: dates -->
+        <!-- COPY: Zanista dates -->
+      </span>
+    </header>
+    <p>
+      <!-- COPY: Zanista narrative (spec §6B draft).
+           Key beats: News_Crawler, per-source extraction, normalized schema, deduplication,
+           scheduled unattended runs, handling layout changes/timeouts/rate-limits,
+           delivered a clean deduplicated feed. Ends with public repo link.
+           No numbers, no "10,000/day". -->
+      <!-- COPY: Zanista narrative -->
+    </p>
+    <p class="secondary">
+      <!-- COPY: "Code is public:" + News_Crawler repo link -->
+      <!-- COPY: Zanista repo link -->
+    </p>
+  </article>
+
+  <hr />
+
+  <!-- BharatFare -->
+  <article class="exp-entry">
+    <header class="exp-entry__header">
+      <h3 class="exp-entry__role">
+        <!-- COPY: role title, e.g. "Software Engineering Intern, BharatFare" -->
+        <!-- COPY: BharatFare role -->
+      </h3>
+      <span class="exp-entry__period secondary">
+        <!-- COPY: dates -->
+        <!-- COPY: BharatFare dates -->
+      </span>
+    </header>
+    <p>
+      <!-- COPY: BharatFare narrative (spec §6B draft).
+           Key beats: bug backlog on booking and fare-search flows, reproduce first,
+           trace to actual cause, check neighboring flows, flagged UX blockers,
+           core booking path noticeably steadier, recurring reports stopped.
+           No numbers (281, 40+, 3 are all dropped). -->
+      <!-- COPY: BharatFare narrative -->
+    </p>
+  </article>
+
+  <hr />
+
+  <!-- E-Cell DTU -->
+  <article class="exp-entry">
+    <header class="exp-entry__header">
+      <h3 class="exp-entry__role">
+        <!-- COPY: "Co-Head, E-Cell DTU" -->
+        <!-- COPY: E-Cell role -->
+      </h3>
+      <span class="exp-entry__period secondary">
+        <!-- COPY: dates -->
+        <!-- COPY: E-Cell dates -->
+      </span>
+    </header>
+    <p>
+      <!-- COPY: E-Cell narrative (spec §5D).
+           Key beats: "one of North India's largest campus entrepreneurship events,"
+           describe role concretely. NO headcount, NO team size, NO footfall number. -->
+      <!-- COPY: E-Cell narrative -->
+    </p>
+  </article>
+</section>
+
+<style>
+  .exp-entry { padding: var(--space-md) 0; }
+  .exp-entry__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .exp-entry__role {
+    font-size: 1rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    margin: 0;
+  }
+  .exp-entry__period {
+    font-size: 0.85rem;
+  }
+</style>

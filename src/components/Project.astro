@@ -1,0 +1,141 @@
+---
+/**
+ * Project.astro — flexible case-study wrapper.
+ *
+ * Each project should NOT look identical. Use `variant` to shift the
+ * structural emphasis, and let slot content vary the rhythm further.
+ *
+ * variants:
+ *   "default"   — prose-first (codex-spend, omx-cmd)
+ *   "live"      — lead link + screenshot prominent (LeadPilot)
+ *   "deep"      — long technical writeup (VidWise)
+ *
+ * Props you can omit: stack, proofLabel, proofHref, repoHref, liveHref.
+ * Anything not passed simply does not render.
+ */
+interface Props {
+  id?: string;
+  variant?: "default" | "live" | "deep";
+  title: string;
+  stack?: string;
+  liveHref?: string;
+  repoHref?: string;
+  proofLabel?: string;
+  proofHref?: string;
+}
+
+const {
+  id,
+  variant = "default",
+  title,
+  stack,
+  liveHref,
+  repoHref,
+  proofLabel,
+  proofHref,
+} = Astro.props;
+
+const hasFooterLinks = liveHref || repoHref || proofHref;
+---
+
+<article id={id} class={`project project--${variant}`}>
+  <header class="project__header">
+    <h3 class="project__title">{title}</h3>
+    {liveHref && variant === "live" && (
+      <a href={liveHref} rel="noopener" class="project__live-badge">
+        <!-- COPY: "live" label -->
+        live
+      </a>
+    )}
+  </header>
+
+  {stack && (
+    <p class="stack project__stack">{stack}</p>
+  )}
+
+  <div class="project__body">
+    <!-- Slot: main content. Structure and length vary per project. -->
+    <slot />
+  </div>
+
+  {hasFooterLinks && (
+    <footer class="project__footer">
+      {liveHref && variant !== "live" && (
+        <a href={liveHref} rel="noopener">{liveHref.replace(/^https?:\/\//, "")}</a>
+      )}
+      {liveHref && variant === "live" && (
+        <a href={liveHref} rel="noopener">
+          <!-- COPY: "Open LeadPilot" or similar -->
+          open app
+        </a>
+      )}
+      {repoHref && (
+        <a href={repoHref} rel="noopener">repo</a>
+      )}
+      {proofHref && proofLabel && (
+        <a href={proofHref} rel="noopener">{proofLabel}</a>
+      )}
+    </footer>
+  )}
+</article>
+
+<style>
+  .project {
+    padding: var(--space-lg) 0;
+  }
+  .project + .project {
+    border-top: 1px solid var(--color-hairline);
+  }
+
+  /* ── header ── */
+  .project__header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .project__title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin: 0;
+  }
+  .project__live-badge {
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    color: var(--color-accent);
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    padding: 0.1em 0.4em;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .project__live-badge:hover { background: var(--color-accent); color: var(--color-bg); }
+
+  .project__stack {
+    margin-bottom: var(--space-sm);
+    font-size: 0.82rem;
+  }
+
+  /* ── variant: deep — tighter leading, more structured ── */
+  .project--deep .project__body {
+    font-size: 0.95rem;
+  }
+
+  /* ── footer links ── */
+  .project__footer {
+    margin-top: var(--space-sm);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  /* ── limitation note (used via slot, but styled globally) ── */
+  :global(.limitation) {
+    color: var(--color-secondary);
+    font-size: 0.9rem;
+    margin-top: var(--space-sm);
+    font-style: italic;
+  }
+</style>
