@@ -73,6 +73,7 @@ const personLD = JSON.stringify({
   <script type="application/ld+json" set:html={personLD}></script>
 </head>
 <body>
+  <a class="skip-link" href="#work">Skip to the work</a>
   <!-- ══ Masthead band ═══════════════════════════════════════════════ -->
   <header class="masthead" role="banner">
     <div class="masthead__inner">
@@ -99,7 +100,7 @@ const personLD = JSON.stringify({
     </section>
 
     <!-- ══ B. Work: the ledger ══════════════════════════════════════ -->
-    <section class="work" aria-labelledby="work-heading">
+    <section class="work" id="work" aria-labelledby="work-heading">
       <div class="section-head">
         <h2 id="work-heading" class="section-head__title mono">Work: the ledger</h2>
         <p class="section-head__note">Four entries. Each claim on this page is filed with its receipt.</p>
@@ -275,6 +276,13 @@ const personLD = JSON.stringify({
   <footer class="footer" role="contentinfo">
     <div class="footer__inner">
       <p class="footer__mark mono">Rishet Mehra · The Ledger</p>
+      <p class="footer__tally mono" aria-label="Ledger tally">
+        <a href="#work">entries 04</a>
+        <span aria-hidden="true">·</span>
+        <a href="#work">receipts 08</a>
+        <span aria-hidden="true">·</span>
+        <span>claims without receipts: none</span>
+      </p>
       <div class="footer__body">
         <FooterBody />
       </div>
