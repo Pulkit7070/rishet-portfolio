@@ -193,7 +193,7 @@ section { padding: clamp(3.25rem, 6vw, 5.5rem) 0; }
 .hero h1 {
   font-family: var(--font-display);
   font-weight: 560;
-  font-size: clamp(2.6rem, 8vw, 6.6rem);
+  font-size: clamp(2.05rem, 8vw, 6.6rem);
   line-height: 0.96;
   letter-spacing: -0.032em;
   margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
@@ -327,7 +327,7 @@ section { padding: clamp(3.25rem, 6vw, 5.5rem) 0; }
   font-weight: 300;
   font-size: clamp(3.5rem, 12vw, 8.5rem);
   line-height: 0.8;
-  color: #C9C6BC;              /* warm ghost folio, present but quiet */
+  color: #8E8A7E;              /* warm ghost folio: quiet, but 3:1 on paper for AA large text */
   letter-spacing: -0.04em;
   user-select: none;
   margin-bottom: 0.25rem;
@@ -727,4 +727,27 @@ section { padding: clamp(3.25rem, 6vw, 5.5rem) 0; }
    ════════════════════════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+
+/* ── RF1 (ANTI_AI_AUDIT): mobile fold. Below 720px the hero flexes and the
+   primary links move directly under the headline so a proof is tappable
+   without scrolling. Desktop order unchanged. ── */
+@media (max-width: 719.98px) {
+  .hero__lead { display: flex; flex-direction: column; }
+  .hero__lead .kicker        { order: 0; }
+  .hero__lead h1             { order: 1; margin-bottom: 1.1rem; }
+  .hero__lead .hero__links   { order: 2; margin-bottom: 1.5rem; }
+  .hero__lead .hero__subline { order: 3; }
+  .hero__lead .hero__identity{ order: 4; }
+  .hero__lead .hero__filter  { order: 5; }
+  .hero__lead .hero__rail    { order: 6; }
+}
+
+/* ── RF2 (ANTI_AI_AUDIT): comfortable tap targets on inline link rows ── */
+.contact .link-list a,
+.contact .link-list .contact-item,
+footer a {
+  display: inline-block;
+  padding: 0.55rem 0;
 }
