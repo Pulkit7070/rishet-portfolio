@@ -8,44 +8,33 @@ import TodoSlot from "../components/TodoSlot.astro";
 ---
 <!-- TODO_B1: replace framing if AUDIT_REPORT.md B1 arrives -->
 <p>
-  The problem VidWise is built around: answer a question about a long video by pointing
-  at the exact spot in the transcript where the answer lives, and, just as important,
-  say nothing when the answer is not in the video at all. A system that always produces
-  a confident citation is easy to build and useless, because half the time the citation
-  is invented. So the design is retrieval first. It chunks the transcript, retrieves the
-  candidate spans, and only then lets the model answer, with a hard cap of three model
-  calls per question. The cap is both a cost ceiling and an honesty constraint: it keeps
-  the system from papering over a weak retrieval with more generation.
+  VidWise answers questions about long videos by pointing at the exact spot in the
+  transcript, and, just as important, by saying nothing when the answer is not there.
+  A system that always produces a confident citation is easy to build and useless.
+  So retrieval comes first, and the model is capped at three calls per question: a
+  cost ceiling, and a way to stop generation from papering over weak retrieval.
 </p>
 <p>
-  The part I care about most is the evaluation, and it is where most of the work went.
-  I did not reach for an off-the-shelf eval library. I wrote my own harness with metrics
-  that match what this system is supposed to do: chunk recall at K, scored with a
-  five-second overlap tolerance because a citation that is a moment off is still correct;
-  citation accuracy; and a negative-query success rate that checks the system correctly
-  abstains when the answer is absent. Recall and accuracy carry Wilson confidence
-  intervals, so a small eval set does not get read as more certain than it is. It also
-  logs mean latency with its spread and a failure rate.
+  The evaluation is where most of the work went. I wrote my own harness: chunk recall
+  at K with a five-second overlap tolerance, citation accuracy, and a negative-query
+  rate that checks the system abstains when the answer is absent. Recall and accuracy
+  carry Wilson confidence intervals, so a small eval set does not get over-read.
 </p>
 <p>
-  Here is the blunt part. The repo publishes no scores. There is a baseline file in the
-  benchmarks folder, and its header says, verbatim, not to cite its numbers as current:
-  it is a partial run on an old stack, cancelled before it finished, with failures still
-  flagged for human review. I left it in the repo on purpose rather than deleting it,
-  so the quarantine is visible. The policy, written into the eval docs, is that a metric
-  value is a result only when it comes from a versioned run artifact and human labels.
-  Nothing else gets to call itself a number.
+  Here is the blunt part. The repo publishes no scores. A stale baseline sits in the
+  benchmarks folder with a header that says, verbatim, not to cite its numbers; I left
+  it there so the quarantine is visible. A metric value counts as a result only when
+  it comes from a versioned run artifact and human labels. Nothing else gets to call
+  itself a number.
 </p>
 <p class="limitation">
-  Stated plainly: the evaluation framework is built and the metrics
-  are defined, but there are no published metric values yet, on purpose, until I run the
-  full set against a fixed corpus and can link the versioned artifact. So this project
-  proves the discipline, not the score. The score comes when it is real.
+  Stated plainly: the harness is built, the metrics are defined, and there are no
+  published values yet, on purpose. This project proves the discipline, not the score.
+  The score comes when it is real.
 </p>
 <!-- VidWise Hugging Face Spaces link: styled TODO placeholder per operator ruling.
      Swap in the real Space URL when supplied. -->
 <p class="demo-note secondary">
   <TodoSlot label="hosted demo on its way" inline />
-  A hosted Hugging Face Space is coming; the repo runs locally with Docker in the
-  meantime.
+  A hosted Hugging Face Space is coming; the repo runs locally with Docker.
 </p>

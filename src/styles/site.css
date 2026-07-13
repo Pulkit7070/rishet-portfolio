@@ -831,3 +831,8 @@ article:target {
   .entry__numeral { color: #ddd; }
   @page { margin: 18mm; }
 }
+
+
+/* Wordiness pass: the identity line duplicates the masthead and About;
+   content module keeps it for other compositions, this page hides it. */
+.hero__identity { display: none; }
