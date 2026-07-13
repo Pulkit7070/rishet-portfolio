@@ -3,33 +3,29 @@ import TodoSlot from "./TodoSlot.astro";
 ---
 <section id="experience" aria-labelledby="experience-heading">
   <h2 id="experience-heading">
-    <!-- COPY: section heading, e.g. "Experience" -->
-    <!-- COPY: experience heading -->
+    Experience
   </h2>
 
   <!-- Zanista AI -->
   <article class="exp-entry">
     <header class="exp-entry__header">
       <h3 class="exp-entry__role">
-        <!-- COPY: role title, e.g. "Software Engineering Intern, Zanista AI" -->
-        <!-- COPY: Zanista role -->
+        Engineering Intern, Zanista AI
       </h3>
-      <span class="exp-entry__period secondary">
-        <!-- COPY: dates -->
-        <!-- COPY: Zanista dates -->
-      </span>
     </header>
     <p>
-      <!-- COPY: Zanista narrative (spec §6B draft).
-           Key beats: News_Crawler, per-source extraction, normalized schema, deduplication,
-           scheduled unattended runs, handling layout changes/timeouts/rate-limits,
-           delivered a clean deduplicated feed. Ends with public repo link.
-           No numbers, no "10,000/day". -->
-      <!-- COPY: Zanista narrative -->
+      I built News_Crawler, a Python crawler that pulled articles from a set of news sources
+      and handed them to a downstream pipeline in one consistent shape. Every source had its
+      own layout, so I wrote per-source extraction, normalized the results into a single schema,
+      and deduped against what had already been ingested so a syndicated story did not come
+      through twice. Most of the work was keeping it running unattended on a schedule: sources
+      that changed their markup, timed out, or rate-limited had to fail quietly without taking
+      the whole run down. What had been ad hoc one-off scrapes became a clean, deduplicated feed
+      the pipeline could actually rely on.
     </p>
     <p class="secondary">
-      <!-- COPY: "Code is public:" + News_Crawler repo link -->
-      <!-- COPY: Zanista repo link -->
+      Code is public:
+      <a href="https://github.com/rishet11/News_Crawler" rel="noopener">News_Crawler</a>.
     </p>
   </article>
 
@@ -39,21 +35,18 @@ import TodoSlot from "./TodoSlot.astro";
   <article class="exp-entry">
     <header class="exp-entry__header">
       <h3 class="exp-entry__role">
-        <!-- COPY: role title, e.g. "Software Engineering Intern, BharatFare" -->
-        <!-- COPY: BharatFare role -->
+        Engineering Intern, BharatFare
       </h3>
-      <span class="exp-entry__period secondary">
-        <!-- COPY: dates -->
-        <!-- COPY: BharatFare dates -->
-      </span>
     </header>
     <p>
-      <!-- COPY: BharatFare narrative (spec §6B draft).
-           Key beats: bug backlog on booking and fare-search flows, reproduce first,
-           trace to actual cause, check neighboring flows, flagged UX blockers,
-           core booking path noticeably steadier, recurring reports stopped.
-           No numbers (281, 40+, 3 are all dropped). -->
-      <!-- COPY: BharatFare narrative -->
+      BharatFare is a travel and fare startup, and I worked the bug backlog on the booking and
+      fare-search flows. I spent most of it on the bugs that actually block a booking: crashes
+      mid-flow, fares showing the wrong number, state that did not survive hitting back. For each
+      one I reproduced it first, traced it to the real cause instead of patching the symptom,
+      fixed it, and checked I had not broken the flow next to it. Living in those screens the way
+      a user does, I also flagged the spots where the booking UX was easy to get stuck in and
+      wrote up concrete changes the team picked up. By the end the core booking path moved a lot
+      more steadily, and the "it broke again" reports on the flows I had touched stopped.
     </p>
   </article>
 
@@ -63,19 +56,14 @@ import TodoSlot from "./TodoSlot.astro";
   <article class="exp-entry">
     <header class="exp-entry__header">
       <h3 class="exp-entry__role">
-        <!-- COPY: "Co-Head, E-Cell DTU" -->
-        <!-- COPY: E-Cell role -->
+        Co-Head, E-Cell DTU
       </h3>
-      <span class="exp-entry__period secondary">
-        <!-- COPY: dates -->
-        <!-- COPY: E-Cell dates -->
-      </span>
     </header>
     <p>
-      <!-- COPY: E-Cell narrative (spec §5D).
-           Key beats: "one of North India's largest campus entrepreneurship events,"
-           describe role concretely. NO headcount, NO team size, NO footfall number. -->
-      <!-- COPY: E-Cell narrative -->
+      I am Co-Head of the Entrepreneurship Cell at DTU, which runs E-Summit, one of North
+      India's largest campus entrepreneurship events. My side of it is the operational half:
+      planning the program, lining up the people who show up to it, and making sure the thing
+      actually runs on the day instead of falling over.
     </p>
   </article>
 </section>

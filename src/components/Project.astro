@@ -1,14 +1,14 @@
 ---
 /**
- * Project.astro — flexible case-study wrapper.
+ * Project.astro: flexible case-study wrapper.
  *
  * Each project should NOT look identical. Use `variant` to shift the
  * structural emphasis, and let slot content vary the rhythm further.
  *
  * variants:
- *   "default"   — prose-first (codex-spend, omx-cmd)
- *   "live"      — lead link + screenshot prominent (LeadPilot)
- *   "deep"      — long technical writeup (VidWise)
+ *   "default": prose-first (codex-spend, omx-cmd)
+ *   "live":    lead link + screenshot prominent (LeadPilot)
+ *   "deep":    long technical writeup (VidWise)
  *
  * Props you can omit: stack, proofLabel, proofHref, repoHref, liveHref.
  * Anything not passed simply does not render.
@@ -43,7 +43,6 @@ const hasFooterLinks = liveHref || repoHref || proofHref;
     <h3 class="project__title">{title}</h3>
     {liveHref && variant === "live" && (
       <a href={liveHref} rel="noopener" class="project__live-badge">
-        <!-- COPY: "live" label -->
         live
       </a>
     )}
@@ -65,8 +64,7 @@ const hasFooterLinks = liveHref || repoHref || proofHref;
       )}
       {liveHref && variant === "live" && (
         <a href={liveHref} rel="noopener">
-          <!-- COPY: "Open LeadPilot" or similar -->
-          open app
+          open the app
         </a>
       )}
       {repoHref && (
@@ -117,7 +115,7 @@ const hasFooterLinks = liveHref || repoHref || proofHref;
     font-size: 0.82rem;
   }
 
-  /* ── variant: deep — tighter leading, more structured ── */
+  /* variant: deep, tighter leading, more structured */
   .project--deep .project__body {
     font-size: 0.95rem;
   }

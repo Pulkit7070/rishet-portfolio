@@ -3,39 +3,53 @@ import TodoSlot from "./TodoSlot.astro";
 ---
 <section id="how-i-build" aria-labelledby="how-i-build-heading">
   <h2 id="how-i-build-heading">
-    <!-- COPY: section heading, e.g. "How I build with AI" -->
-    <!-- COPY: how-i-build heading -->
+    How I build with AI
   </h2>
 
   <p>
-    <!-- COPY: one tight paragraph (spec §6D). Key beats:
-         - uses coding agents daily, directs them rather than letting them run
-         - audit gates, explicit verification bars, token budget he actually tracks
-         - codex-spend is the tool he built to keep himself honest about that budget
-         - does NOT claim "I read every line" (Paxel report would contradict this)
-         - describes directing multiple agents with planning-before-executing approach
-    -->
-    <!-- COPY: how-i-build paragraph -->
+    I use coding agents every day, and I run them on a leash. Before an agent writes
+    anything I get it to plan, then it works against a verification bar I set, and I gate
+    the output at points where a wrong turn would be expensive to unwind. I also watch what
+    it costs: codex-spend is the tool I built to keep myself honest about the token budget,
+    because directing an agent well and burning tokens carelessly are two different skills.
+    A third party looked at my sessions and wrote it up in a
+    <a href="https://paxel.ycombinator.com/results/u9vvqihy" rel="noopener">Paxel Builder Report</a>,
+    which reads about the same: planning before executing, directing more than one agent,
+    checking output against a bar rather than trusting it.
   </p>
 
   <!-- Paxel Builder Report screenshot.
        Gates on: a dated, cropped screenshot of Decision Patterns and Strengths sections.
        Until the asset is supplied, this placeholder renders. -->
   <figure class="paxel-figure">
-    <TodoSlot label="Paxel screenshot (Decision Patterns + Strengths, dated)" />
+    <TodoSlot label="Paxel report: Decision Patterns + Strengths (dated snapshot)" />
     <figcaption class="secondary">
-      <!-- COPY: caption with capture date, e.g. "Paxel Builder Report, captured July 2026.
-           Full report: paxel.ycombinator.com/results/u9vvqihy" -->
-      <!-- COPY: Paxel screenshot caption with link to full report -->
+      A snapshot of the report's Decision Patterns and Strengths is going here. For now the
+      full report is one click away:
+      <a href="https://paxel.ycombinator.com/results/u9vvqihy" rel="noopener">paxel.ycombinator.com/results/u9vvqihy</a>.
+    </figcaption>
+  </figure>
+
+  <!-- Recursive receipt slot (spec §4F): intentionally empty.
+       This build ran in Claude Code, not Codex CLI, so no real codex-spend receipt
+       of this build exists. Nothing is staged or fabricated. Slot ships empty by design. -->
+  <figure class="receipt-figure">
+    <TodoSlot label="codex-spend receipt for building this site" />
+    <figcaption class="secondary">
+      I wanted to close the loop and drop a codex-spend receipt for the tokens this very site
+      cost to build. This one was built in Claude Code, not Codex, so there is no honest receipt
+      to show. I would rather leave the seat empty than fake one.
     </figcaption>
   </figure>
 </section>
 
 <style>
-  .paxel-figure {
+  .paxel-figure,
+  .receipt-figure {
     margin: var(--space-lg) 0 0;
   }
-  .paxel-figure figcaption {
+  .paxel-figure figcaption,
+  .receipt-figure figcaption {
     margin-top: 0.5rem;
     font-size: 0.85rem;
   }

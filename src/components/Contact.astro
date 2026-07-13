@@ -3,33 +3,28 @@ import TodoSlot from "./TodoSlot.astro";
 ---
 <section id="contact" aria-labelledby="contact-heading">
   <h2 id="contact-heading">
-    <!-- COPY: heading, e.g. "Get in touch" -->
-    <!-- COPY: contact heading -->
+    Get in touch
   </h2>
 
+  <!-- TODO_RISHET_REWRITE: conservative placeholder ask; replace with Rishet's own wording. -->
   <p>
-    <!-- COPY: the single ask, stated plainly (spec §5G). -->
-    <!-- COPY: contact ask paragraph -->
+    I am a student who ships tools, open to internships or collaboration on agent tooling and
+    evaluation work. If that overlaps with what you are building, my GitHub is below and the
+    rest is on its way.
   </p>
 
   <ul class="link-list">
     <li>
-      <a href="mailto:placeholder@example.com">
-        <!-- COPY: Rishet's email address -->
-        <TodoSlot label="email address" inline />
-      </a>
+      <span class="contact-item">Email <TodoSlot label="email address" inline /></span>
     </li>
     <li>
-      <a href="#" rel="noopener">
-        <!-- COPY: resume PDF link -->
-        <TodoSlot label="resume PDF" inline />
-      </a>
+      <span class="contact-item">Resume <TodoSlot label="resume PDF" inline /></span>
     </li>
     <li>
       <a href="https://github.com/rishet11" rel="noopener">GitHub</a>
     </li>
     <li>
-      <a href="https://linkedin.com/in/rishetmehra" rel="noopener">LinkedIn</a>
+      <span class="contact-item">LinkedIn <TodoSlot label="LinkedIn URL" inline /></span>
     </li>
   </ul>
 </section>
@@ -37,5 +32,11 @@ import TodoSlot from "./TodoSlot.astro";
 <style>
   .link-list {
     margin-top: var(--space-md);
+  }
+  .contact-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4em;
+    color: var(--color-secondary);
   }
 </style>
