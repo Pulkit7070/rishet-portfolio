@@ -1,33 +1,12 @@
 ---
-import TodoSlot from "./TodoSlot.astro";
+import ContactBody from "../content/ContactBody.astro";
 ---
 <section id="contact" aria-labelledby="contact-heading">
   <h2 id="contact-heading">
     Get in touch
   </h2>
 
-  <!-- TODO_RISHET_REWRITE: conservative placeholder ask; replace with Rishet's own wording. -->
-  <p>
-    I am a student who ships tools, open to internships or collaboration on agent tooling and
-    evaluation work. If that overlaps with what you are building, my GitHub is below and the
-    rest is on its way.
-  </p>
-
-  <ul class="link-list">
-    <li>
-      <a href="https://github.com/rishet11" rel="noopener">GitHub</a>
-      <span class="works-today secondary">works today</span>
-    </li>
-    <li>
-      <span class="contact-item">Email <TodoSlot label="on its way" inline /></span>
-    </li>
-    <li>
-      <span class="contact-item">Resume <TodoSlot label="being typeset" inline /></span>
-    </li>
-    <li>
-      <span class="contact-item">LinkedIn <TodoSlot label="on its way" inline /></span>
-    </li>
-  </ul>
+  <ContactBody />
 </section>
 
 <style>

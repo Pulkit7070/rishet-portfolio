@@ -10,7 +10,12 @@ import Wins        from "../components/Wins.astro";
 import About       from "../components/About.astro";
 import Contact     from "../components/Contact.astro";
 import Footer      from "../components/Footer.astro";
-import TodoSlot    from "../components/TodoSlot.astro";
+
+import { projects } from "../content/meta";
+import CodexSpendBody from "../content/CodexSpendBody.astro";
+import LeadPilotBody  from "../content/LeadPilotBody.astro";
+import VidWiseBody    from "../content/VidWiseBody.astro";
+import OmxBody        from "../content/OmxBody.astro";
 
 const canonicalURL = SITE_URL + "/";
 
@@ -28,6 +33,8 @@ const personLD = JSON.stringify({
     "https://www.npmjs.com/package/codex-spend"
   ]
 });
+
+const [codexSpend, leadPilot, vidWise, omxCmd] = projects;
 ---
 
 <!doctype html>
@@ -81,155 +88,53 @@ const personLD = JSON.stringify({
 
       <!-- 1. codex-spend: prose-first, opens with the personal reason. -->
       <Project
-        id="codex-spend"
-        variant="default"
-        title="codex-spend"
-        stack="Node.js · TypeScript"
-        proofLabel="1,400+ downloads"
-        proofHref="https://www.npmjs.com/package/codex-spend"
-        repoHref="https://github.com/rishet11/codex-spend"
+        id={codexSpend.id}
+        variant={codexSpend.variant}
+        title={codexSpend.title}
+        stack={codexSpend.stack}
+        proofLabel={codexSpend.proofLabel}
+        proofHref={codexSpend.proofHref}
+        repoHref={codexSpend.repoHref}
       >
-        <p>
-          I kept opening my Codex sessions with no idea how many tokens I had burned until
-          the bill made it obvious. So I wrote a CLI that reads the local session files
-          Codex leaves behind and tells you where the tokens went: per session, per model,
-          with a rough dollar estimate. I built it for myself. Then it turned out other
-          people had the same problem, and it has been downloaded
-          <a href="https://www.npmjs.com/package/codex-spend" rel="noopener">1,400+ times</a>,
-          almost always by people I have never met. That is the part I did not expect. You run one command
-          and it prints a summary; there is no account, no upload, nothing leaves your machine.
-        </p>
-
-        <!-- Terminal recording / screenshot placeholder (compact per ANTI_AI_AUDIT.md F5) -->
-        <p class="demo-note secondary">
-          <TodoSlot label="terminal recording on its way" inline />
-          A recording of the summary output goes here. Until then the npm page and the
-          repo below are the real thing.
-        </p>
-
-        <p class="limitation">
-          Honest limitation: the dollar figures are estimates, not your actual invoice,
-          and it only sees local Codex session data. Anything you spend through the API
-          outside a Codex session, it cannot count.
-        </p>
+        <CodexSpendBody />
       </Project>
 
       <!-- 2. LeadPilot: live variant, leads with the live link and a real screenshot. -->
       <Project
-        id="leadpilot"
-        variant="live"
-        title="LeadPilot"
-        stack="Next.js · Vercel"
-        liveHref="https://lead-pilot-ten.vercel.app"
-        repoHref="https://github.com/rishet11/LeadPilot"
+        id={leadPilot.id}
+        variant={leadPilot.variant}
+        title={leadPilot.title}
+        stack={leadPilot.stack}
+        liveHref={leadPilot.liveHref}
+        repoHref={leadPilot.repoHref}
       >
-        <p>
-          This one is live, so go press the button:
-          <a href="https://lead-pilot-ten.vercel.app" rel="noopener">lead-pilot-ten.vercel.app</a>.
-          It is a workspace for local-business data: you run a location query, it pulls records,
-          you score and filter them against your own rules, and you export a clean set. Run the
-          free preview on the landing page and you see the whole loop without signing in.
-        </p>
-
-        <figure class="demo-figure">
-          <img
-            src="/proof/leadpilot.webp"
-            alt="LeadPilot landing page: collect and structure local business data, with a free preview button."
-            width="1000"
-            height="667"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption class="secondary">
-            The <a href="https://lead-pilot-ten.vercel.app" rel="noopener">live LeadPilot
-            landing page</a>, captured this July.
-          </figcaption>
-        </figure>
-
-        <p class="limitation">
-          Honest about what it is: a working prototype I built and shipped, not a company and
-          not a product with a support line. Some of the scoring rules are still hard-coded to
-          the cases I was testing against rather than fully configurable in the UI.
-        </p>
+        <LeadPilotBody />
       </Project>
 
       <!-- 3. VidWise AI: deep variant, long technical writeup, zero metric numbers. -->
       <!-- TODO_B1: replace framing if AUDIT_REPORT.md B1 arrives -->
       <Project
-        id="vidwise"
-        variant="deep"
-        title="VidWise AI"
-        stack="Python · Streamlit · FAISS · Gemini · Docker · pytest · CI"
-        extraLinks={[{ label: "eval harness", href: "https://github.com/rishet11/VidWise-AI/tree/main/benchmarks" }]}
-        repoHref="https://github.com/rishet11/VidWise-AI"
+        id={vidWise.id}
+        variant={vidWise.variant}
+        title={vidWise.title}
+        stack={vidWise.stack}
+        extraLinks={vidWise.extraLinks}
+        repoHref={vidWise.repoHref}
       >
-        <!-- TODO_B1: replace framing if AUDIT_REPORT.md B1 arrives -->
-        <p>
-          The problem VidWise is built around: answer a question about a long video by pointing
-          at the exact spot in the transcript where the answer lives, and, just as important,
-          say nothing when the answer is not in the video at all. A system that always produces
-          a confident citation is easy to build and useless, because half the time the citation
-          is invented. So the design is retrieval first. It chunks the transcript, retrieves the
-          candidate spans, and only then lets the model answer, with a hard cap of three model
-          calls per question. The cap is both a cost ceiling and an honesty constraint: it keeps
-          the system from papering over a weak retrieval with more generation.
-        </p>
-        <p>
-          The part I care about most is the evaluation, and it is where most of the work went.
-          I did not reach for an off-the-shelf eval library. I wrote my own harness with metrics
-          that match what this system is supposed to do: chunk recall at K, scored with a
-          five-second overlap tolerance because a citation that is a moment off is still correct;
-          citation accuracy; and a negative-query success rate that checks the system correctly
-          abstains when the answer is absent. Recall and accuracy carry Wilson confidence
-          intervals, so a small eval set does not get read as more certain than it is. It also
-          logs mean latency with its spread and a failure rate.
-        </p>
-        <p>
-          Here is the blunt part. The repo publishes no scores. There is a baseline file in the
-          benchmarks folder, and its header says, verbatim, not to cite its numbers as current:
-          it is a partial run on an old stack, cancelled before it finished, with failures still
-          flagged for human review. I left it in the repo on purpose rather than deleting it,
-          so the quarantine is visible. The policy, written into the eval docs, is that a metric
-          value is a result only when it comes from a versioned run artifact and human labels.
-          Nothing else gets to call itself a number.
-        </p>
-        <p class="limitation">
-          Stated plainly: the evaluation framework is built and the metrics
-          are defined, but there are no published metric values yet, on purpose, until I run the
-          full set against a fixed corpus and can link the versioned artifact. So this project
-          proves the discipline, not the score. The score comes when it is real.
-        </p>
-        <!-- VidWise Hugging Face Spaces link: styled TODO placeholder per operator ruling.
-             Swap in the real Space URL when supplied. -->
-        <p class="demo-note secondary">
-          <TodoSlot label="hosted demo on its way" inline />
-          A hosted Hugging Face Space is coming; the repo runs locally with Docker in the
-          meantime.
-        </p>
+        <VidWiseBody />
       </Project>
 
       <!-- 4. omx-cmd: deliberately short, a second shipped tool. -->
       <Project
-        id="omx-cmd"
-        variant="default"
-        title="omx-cmd"
-        stack="Node.js · optional MCP server"
-        proofLabel="780+ downloads"
-        proofHref="https://www.npmjs.com/package/omx-cmd"
-        repoHref="https://github.com/Rishet11/OmniCommand"
+        id={omxCmd.id}
+        variant={omxCmd.variant}
+        title={omxCmd.title}
+        stack={omxCmd.stack}
+        proofLabel={omxCmd.proofLabel}
+        proofHref={omxCmd.proofHref}
+        repoHref={omxCmd.repoHref}
       >
-        <p>
-          omx-cmd converts files from a plain-language command, locally, without shipping your
-          files anywhere. It is published on npm and has picked up
-          <a href="https://www.npmjs.com/package/omx-cmd" rel="noopener">780+ downloads</a>.
-          It can also run as an optional MCP server, so an agent can call the same conversions
-          as a tool. It is the smaller sibling to codex-spend: narrower job, fewer moving parts.
-        </p>
-
-        <p class="limitation">
-          The catch: it leans on the converters already on your machine, so a format with
-          no local tool installed is a format it cannot handle.
-        </p>
+        <OmxBody />
       </Project>
     </section>
 

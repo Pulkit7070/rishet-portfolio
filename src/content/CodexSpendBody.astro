@@ -1,0 +1,30 @@
+---
+/**
+ * CodexSpendBody.astro — prose body for the codex-spend project.
+ * Semantic markup only; no <style> blocks.
+ */
+import TodoSlot from "../components/TodoSlot.astro";
+---
+<p>
+  I kept opening my Codex sessions with no idea how many tokens I had burned until
+  the bill made it obvious. So I wrote a CLI that reads the local session files
+  Codex leaves behind and tells you where the tokens went: per session, per model,
+  with a rough dollar estimate. I built it for myself. Then it turned out other
+  people had the same problem, and it has been downloaded
+  <a href="https://www.npmjs.com/package/codex-spend" rel="noopener">1,400+ times</a>,
+  almost always by people I have never met. That is the part I did not expect. You run one command
+  and it prints a summary; there is no account, no upload, nothing leaves your machine.
+</p>
+
+<!-- Terminal recording / screenshot placeholder (compact per ANTI_AI_AUDIT.md F5) -->
+<p class="demo-note secondary">
+  <TodoSlot label="terminal recording on its way" inline />
+  A recording of the summary output goes here. Until then the npm page and the
+  repo below are the real thing.
+</p>
+
+<p class="limitation">
+  Honest limitation: the dollar figures are estimates, not your actual invoice,
+  and it only sees local Codex session data. Anything you spend through the API
+  outside a Codex session, it cannot count.
+</p>

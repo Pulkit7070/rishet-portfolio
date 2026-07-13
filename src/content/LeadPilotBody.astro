@@ -1,0 +1,34 @@
+---
+/**
+ * LeadPilotBody.astro — prose body for the LeadPilot project.
+ * Semantic markup only; no <style> blocks.
+ */
+---
+<p>
+  This one is live, so go press the button:
+  <a href="https://lead-pilot-ten.vercel.app" rel="noopener">lead-pilot-ten.vercel.app</a>.
+  It is a workspace for local-business data: you run a location query, it pulls records,
+  you score and filter them against your own rules, and you export a clean set. Run the
+  free preview on the landing page and you see the whole loop without signing in.
+</p>
+
+<figure class="demo-figure">
+  <img
+    src="/proof/leadpilot.webp"
+    alt="LeadPilot landing page: collect and structure local business data, with a free preview button."
+    width="1000"
+    height="667"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption class="secondary">
+    The <a href="https://lead-pilot-ten.vercel.app" rel="noopener">live LeadPilot
+    landing page</a>, captured this July.
+  </figcaption>
+</figure>
+
+<p class="limitation">
+  Honest about what it is: a working prototype I built and shipped, not a company and
+  not a product with a support line. Some of the scoring rules are still hard-coded to
+  the cases I was testing against rather than fully configurable in the UI.
+</p>

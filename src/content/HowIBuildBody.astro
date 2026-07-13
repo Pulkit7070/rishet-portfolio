@@ -1,0 +1,35 @@
+---
+/**
+ * HowIBuildBody.astro — prose body for the "How I build with AI" section.
+ * Semantic markup only; no <style> blocks.
+ * Receipt-slot note and its comments are preserved verbatim.
+ */
+import TodoSlot from "../components/TodoSlot.astro";
+---
+<p>
+  I use coding agents every day, usually more than one at a time, and I direct them rather
+  than babysit them. The honest version: I let an agent run where a mistake is cheap, and I
+  gate hard at the points where a wrong turn would be expensive to unwind. I also watch what
+  it costs. codex-spend is the tool I built to keep myself honest about the token budget,
+  because directing an agent well and burning tokens carelessly are two different skills.
+  Paxel, a Y Combinator tool that analyzes coding agent sessions, read mine and wrote the
+  pattern up in a
+  <a href="https://paxel.ycombinator.com/results/u9vvqihy" rel="noopener">Builder Report</a>.
+  I am linking the full thing rather than quoting the flattering parts; it is one click away
+  and it does not pretend I deliberate over every keystroke.
+</p>
+
+<!-- Paxel snapshot slot removed per ANTI_AI_AUDIT.md F5; ASSETS_NEEDED waiver says the
+     text link ships alone. When paxel-decision-patterns-strengths-*.webp is supplied,
+     reinstate a <figure> here with a dated caption linking to the full report. -->
+
+<!-- Recursive receipt (spec §4F): intentionally empty, compact note.
+     This build ran in Claude Code, not Codex CLI, so no real codex-spend receipt
+     of this build exists. Nothing is staged or fabricated. TODO: fill only with a
+     real artifact. -->
+<p class="receipt-note secondary">
+  <TodoSlot label="codex-spend receipt for this site" inline />
+  I wanted to close the loop with a codex-spend receipt for the tokens this site cost to
+  build. It was built in Claude Code, not Codex, so there is no honest receipt to show yet.
+  I would rather leave the seat empty than fake one.
+</p>

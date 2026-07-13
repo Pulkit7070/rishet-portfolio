@@ -1,0 +1,66 @@
+---
+/**
+ * ExperienceBody.astro — prose body entries for the Experience section.
+ * Semantic markup only; no <style> blocks.
+ */
+---
+<!-- Zanista AI -->
+<article class="exp-entry">
+  <header class="exp-entry__header">
+    <h3 class="exp-entry__role">
+      Engineering Intern, Zanista AI
+    </h3>
+  </header>
+  <p>
+    I built News_Crawler, a Python crawler that pulled articles from a set of news sources
+    and handed them to a downstream pipeline in one consistent shape. Every source had its
+    own layout, so I wrote per-source extraction, normalized the results into a single schema,
+    and deduped against what had already been ingested so a syndicated story did not come
+    through twice. Most of the work was keeping it running unattended on a schedule: sources
+    that changed their markup, timed out, or rate-limited had to fail quietly without taking
+    the whole run down. What had been ad hoc one-off scrapes became a clean, deduplicated feed
+    the pipeline could actually rely on.
+  </p>
+  <p class="secondary">
+    Code is public:
+    <a href="https://github.com/rishet11/News_Crawler" rel="noopener">News_Crawler</a>.
+  </p>
+</article>
+
+<hr />
+
+<!-- BharatFare -->
+<article class="exp-entry">
+  <header class="exp-entry__header">
+    <h3 class="exp-entry__role">
+      Engineering Intern, BharatFare
+    </h3>
+  </header>
+  <p>
+    BharatFare is a travel and fare startup, and I worked the bug backlog on the booking and
+    fare-search flows. I spent most of it on the bugs that actually block a booking: crashes
+    mid-flow, fares showing the wrong number, state that did not survive hitting back. For each
+    one I reproduced it first, traced it to the real cause instead of patching the symptom,
+    fixed it, and checked I had not broken the flow next to it. Living in those screens the way
+    a user does, I also flagged the spots where the booking UX was easy to get stuck in and
+    wrote up concrete changes the team picked up. By the end the core booking path moved a lot
+    more steadily, and the "it broke again" reports on the flows I had touched stopped.
+  </p>
+</article>
+
+<hr />
+
+<!-- E-Cell DTU -->
+<article class="exp-entry">
+  <header class="exp-entry__header">
+    <h3 class="exp-entry__role">
+      Co-Head, E-Cell DTU
+    </h3>
+  </header>
+  <p>
+    I am Co-Head of the Entrepreneurship Cell at DTU, which runs E-Summit, one of North
+    India's largest campus entrepreneurship events. My side of it is the operational half:
+    planning the program, lining up the people who show up to it, and making sure the thing
+    actually runs on the day instead of falling over.
+  </p>
+</article>

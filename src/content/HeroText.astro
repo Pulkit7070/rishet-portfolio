@@ -1,0 +1,77 @@
+---
+/**
+ * HeroText.astro — copy fragment for the hero section.
+ * Contains only semantic markup and copy; no <style> blocks.
+ * Variants may compose these named slots differently.
+ *
+ * Named slots:
+ *   wordmark     — the "Rishet Mehra" monogram line
+ *   headline     — the h1
+ *   rail         — status rail aside
+ *   subline      — subline paragraph
+ *   identity     — identity/context line
+ *   filter       — filtered-GitHub note
+ *   links        — primary nav links
+ */
+---
+<slot name="wordmark">
+  <p class="hero__wordmark mono">Rishet Mehra</p>
+</slot>
+
+<slot name="headline">
+  <h1>
+    I build developer tools people actually install. My npm CLI for tracking Codex
+    token spend has been downloaded <a href="https://www.npmjs.com/package/codex-spend"
+    rel="noopener">1,400+ times</a>, mostly by strangers.
+  </h1>
+</slot>
+
+<slot name="rail">
+  <aside class="rail hero__rail" aria-label="Current status">
+    <div class="rail-group">
+      <span class="rail-label">as of</span>
+      July 2026
+    </div>
+    <div class="rail-group">
+      <span class="rail-label">shipping</span>
+      <a href="https://www.npmjs.com/package/codex-spend" rel="noopener">codex-spend v1.3.1 ↗</a>
+    </div>
+    <div class="rail-group">
+      <span class="rail-label">based in</span>
+      Delhi, India
+    </div>
+  </aside>
+</slot>
+
+<slot name="subline">
+  <p class="hero__subline">
+    I write software with coding agents every day, and I direct them with audit gates
+    and a token budget, not vibes.
+  </p>
+</slot>
+
+<slot name="identity">
+  <p class="hero__identity secondary">
+    Third-year, B.Tech Math and Computing, DTU. Delhi.
+  </p>
+</slot>
+
+<slot name="filter">
+  <p class="hero__filter secondary">
+    This is the filtered version of my GitHub. Four things, not forty.
+  </p>
+</slot>
+
+<slot name="links">
+  <nav class="hero__links" aria-label="Primary links">
+    <a href="https://www.npmjs.com/package/codex-spend" rel="noopener" class="hero__cta">
+      codex-spend on npm ↗
+    </a>
+    <a href="https://lead-pilot-ten.vercel.app" rel="noopener" class="hero__cta">
+      LeadPilot, live ↗
+    </a>
+    <a href="https://github.com/rishet11" rel="noopener" class="hero__secondary-link secondary">
+      GitHub ↗
+    </a>
+  </nav>
+</slot>
