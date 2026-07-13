@@ -1,18 +1,18 @@
 ---
 /**
- * Project.astro: flexible case-study wrapper.
+ * Project.astro: case-study wrapper on the proof-rail grid.
  *
- * Each project should NOT look identical. Use `variant` to shift the
- * structural emphasis, and let slot content vary the rhythm further.
+ * Prose lives in the left column; the receipts (proof link, live link,
+ * repo, stack) live in the mono rail on the right. On narrow screens
+ * the rail collapses to a compact row under the title.
  *
- * variants:
- *   "default": prose-first (codex-spend, omx-cmd)
- *   "live":    lead link + screenshot prominent (LeadPilot)
- *   "deep":    long technical writeup (VidWise)
- *
- * Props you can omit: stack, proofLabel, proofHref, repoHref, liveHref.
- * Anything not passed simply does not render.
+ * Projects must not look identical: `variant` shifts structural
+ * emphasis, slot content varies rhythm and length.
  */
+interface ExtraLink {
+  label: string;
+  href: string;
+}
 interface Props {
   id?: string;
   variant?: "default" | "live" | "deep";
@@ -22,6 +22,7 @@ interface Props {
   repoHref?: string;
   proofLabel?: string;
   proofHref?: string;
+  extraLinks?: ExtraLink[];
 }
 
 const {
@@ -33,107 +34,101 @@ const {
   repoHref,
   proofLabel,
   proofHref,
+  extraLinks = [],
 } = Astro.props;
-
-const hasFooterLinks = liveHref || repoHref || proofHref;
 ---
 
 <article id={id} class={`project project--${variant}`}>
-  <header class="project__header">
-    <h3 class="project__title">{title}</h3>
-    {liveHref && variant === "live" && (
-      <a href={liveHref} rel="noopener" class="project__live-badge">
-        live
-      </a>
-    )}
-  </header>
+  <h3 class="project__title">{title}</h3>
 
-  {stack && (
-    <p class="stack project__stack">{stack}</p>
-  )}
+  <aside class="rail project__rail" aria-label={`${title}: links and stack`}>
+    {proofHref && proofLabel && (
+      <div class="rail-group">
+        <span class="rail-label">proof</span>
+        <a href={proofHref} rel="noopener">{proofLabel} ↗</a>
+      </div>
+    )}
+    {liveHref && (
+      <div class="rail-group">
+        <span class="rail-label">live</span>
+        <a href={liveHref} rel="noopener">{variant === "live" ? "open the app ↗" : liveHref.replace(/^https?:\/\//, "") + " ↗"}</a>
+      </div>
+    )}
+    {repoHref && (
+      <div class="rail-group">
+        <span class="rail-label">code</span>
+        <a href={repoHref} rel="noopener">repo ↗</a>
+      </div>
+    )}
+    {extraLinks.map((l) => (
+      <div class="rail-group">
+        <a href={l.href} rel="noopener">{l.label} ↗</a>
+      </div>
+    ))}
+    {stack && (
+      <div class="rail-group project__stack">
+        <span class="rail-label">stack</span>
+        {stack}
+      </div>
+    )}
+  </aside>
 
   <div class="project__body">
     <!-- Slot: main content. Structure and length vary per project. -->
     <slot />
   </div>
-
-  {hasFooterLinks && (
-    <footer class="project__footer">
-      {liveHref && variant !== "live" && (
-        <a href={liveHref} rel="noopener">{liveHref.replace(/^https?:\/\//, "")}</a>
-      )}
-      {liveHref && variant === "live" && (
-        <a href={liveHref} rel="noopener">
-          open the app
-        </a>
-      )}
-      {repoHref && (
-        <a href={repoHref} rel="noopener">repo</a>
-      )}
-      {proofHref && proofLabel && (
-        <a href={proofHref} rel="noopener">{proofLabel}</a>
-      )}
-    </footer>
-  )}
 </article>
 
 <style>
   .project {
     padding: var(--space-lg) 0;
   }
+  .project:first-of-type {
+    padding-top: 0;
+  }
   .project + .project {
     border-top: 1px solid var(--color-hairline);
   }
 
-  /* ── header ── */
-  .project__header {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    margin-bottom: 0.5rem;
-  }
   .project__title {
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    font-weight: 500;
-    margin: 0;
+    margin-bottom: 0.35rem;
   }
-  .project__live-badge {
-    font-size: 0.75rem;
-    font-family: var(--font-mono);
-    color: var(--color-accent);
-    border: 1px solid currentColor;
-    border-radius: 2px;
-    padding: 0.1em 0.4em;
-    text-decoration: none;
-    flex-shrink: 0;
-  }
-  .project__live-badge:hover { background: var(--color-accent); color: var(--color-bg); }
 
   .project__stack {
-    margin-bottom: var(--space-sm);
-    font-size: 0.82rem;
+    max-width: 100%;
   }
 
-  /* variant: deep, tighter leading, more structured */
+  /* variant: deep keeps a slightly denser setting for the long read */
   .project--deep .project__body {
-    font-size: 0.95rem;
+    font-size: 0.97em;
   }
 
-  /* ── footer links ── */
-  .project__footer {
-    margin-top: var(--space-sm);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
-    font-size: 0.9rem;
+  /* Two-column geometry inside the work section: the section grid puts
+     the whole article in column 1, so the article carries its own grid. */
+  @media (min-width: 920px) {
+    .project {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--rail-col);
+      column-gap: var(--col-gap);
+    }
+    .project > :not(.project__rail) { grid-column: 1; }
+    .project__rail {
+      grid-column: 2;
+      grid-row: 1 / span 30;
+      align-self: start;
+      position: sticky;
+      top: 2rem;
+    }
   }
 
-  /* ── limitation note (used via slot, but styled globally) ── */
+  /* ── limitation note (used via slot, styled globally) ── */
   :global(.limitation) {
     color: var(--color-secondary);
     font-size: 0.9rem;
     margin-top: var(--space-sm);
-    font-style: italic;
+  }
+  :global(.demo-note) {
+    margin-top: var(--space-sm);
+    font-size: 0.85rem;
   }
 </style>

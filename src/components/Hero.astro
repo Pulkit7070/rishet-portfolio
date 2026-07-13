@@ -1,12 +1,28 @@
 ---
-import TodoSlot from "./TodoSlot.astro";
 ---
 <section id="hero" class="hero" aria-label="Introduction">
+  <p class="hero__wordmark mono">Rishet Mehra</p>
+
   <h1>
     I build developer tools people actually install. My npm CLI for tracking Codex
     token spend has been downloaded <a href="https://www.npmjs.com/package/codex-spend"
     rel="noopener">1,400+ times</a>, mostly by strangers.
   </h1>
+
+  <aside class="rail hero__rail" aria-label="Current status">
+    <div class="rail-group">
+      <span class="rail-label">as of</span>
+      July 2026
+    </div>
+    <div class="rail-group">
+      <span class="rail-label">shipping</span>
+      <a href="https://www.npmjs.com/package/codex-spend" rel="noopener">codex-spend v1.3.1 ↗</a>
+    </div>
+    <div class="rail-group">
+      <span class="rail-label">based in</span>
+      Delhi, India
+    </div>
+  </aside>
 
   <p class="hero__subline">
     I write software with coding agents every day, and I direct them with audit gates
@@ -23,29 +39,37 @@ import TodoSlot from "./TodoSlot.astro";
 
   <nav class="hero__links" aria-label="Primary links">
     <a href="https://www.npmjs.com/package/codex-spend" rel="noopener" class="hero__cta">
-      codex-spend on npm
+      codex-spend on npm ↗
     </a>
     <a href="https://lead-pilot-ten.vercel.app" rel="noopener" class="hero__cta">
-      LeadPilot, live
+      LeadPilot, live ↗
     </a>
     <a href="https://github.com/rishet11" rel="noopener" class="hero__secondary-link secondary">
-      GitHub
+      GitHub ↗
     </a>
   </nav>
 </section>
 
 <style>
   .hero {
-    padding-top: 4rem;
-    padding-bottom: var(--space-section);
+    padding-top: clamp(3rem, 8vw, 5.5rem);
+  }
+  .hero__wordmark {
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+    margin-bottom: var(--space-lg);
   }
   .hero h1 {
-    max-width: 28ch;
-    margin-bottom: var(--space-md);
+    max-width: 21ch;
+    margin-bottom: var(--space-lg);
   }
   .hero__subline {
-    max-width: 52ch;
-    margin-bottom: var(--space-sm);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    max-width: 46ch;
+    margin-bottom: var(--space-md);
   }
   .hero__identity {
     margin-bottom: 0.25rem;
@@ -56,13 +80,21 @@ import TodoSlot from "./TodoSlot.astro";
   .hero__links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
+    gap: 0.6rem 1.75rem;
     align-items: baseline;
   }
   .hero__cta {
-    font-weight: 500;
+    font-weight: 520;
   }
   .hero__secondary-link {
     font-size: 0.9rem;
   }
+
+  @media (min-width: 920px) {
+    /* The headline spans the full grid; the status rail sits beside
+       the subline block. */
+    .hero h1 { grid-column: 1 / -1; max-width: 24ch; }
+    .hero__rail { grid-row: 3 / span 6; }
+  }
+  .mono { font-family: var(--font-mono); }
 </style>
